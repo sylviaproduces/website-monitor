@@ -16,13 +16,13 @@ export const DEFAULTS = {
   oversizedImageKB: 300,      // images heavier than this are flagged
   pageTimeoutMs: 30000,
   alerts: {
-    scoreDrop: 10,            // Lighthouse category drop (points) vs 7-day median
+    scoreDrop: 10,            // Lighthouse category drop (points) vs median of last 7 runs
     newBrokenLinks: 1,
     newConsoleErrors: 1,
     newA11yViolations: 1,     // new axe rule ids failing
     sslDaysWarning: 14,
-    visualChangePercent: 15,  // % of pixels changed on a screenshot vs yesterday
-    lcpIncreaseMs: 1000       // mobile LCP increase vs 7-day median
+    visualChangePercent: 15,  // % of pixels changed on a screenshot vs previous run
+    lcpIncreaseMs: 1000       // mobile LCP increase vs median of last 7 runs
   }
 };
 

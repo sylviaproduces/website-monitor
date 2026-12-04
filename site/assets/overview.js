@@ -8,7 +8,7 @@ try {
 } catch (e) {
   app.replaceChildren(h('div', { class: 'card empty' },
     h('h2', {}, 'No results yet'),
-    h('p', {}, 'The first daily check hasn’t finished. Run the “Site checks” workflow from the Actions tab, then reload.'),
+    h('p', {}, 'The first check hasn’t finished. Run the “Site checks” workflow from the Actions tab, then reload.'),
     h('p', { class: 'tiny muted' }, String(e.message))));
 }
 

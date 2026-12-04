@@ -11,7 +11,7 @@ async function fetchWithTimeout(url, opts = {}, ms = 15000) {
   }
 }
 
-/** Daily availability probe of the homepage (not a substitute for minute-level uptime monitoring). */
+/** Per-run availability probe of the homepage (not a substitute for minute-level uptime monitoring). */
 export async function checkUptime(siteUrl) {
   const start = performance.now();
   const out = { ok: false, status: null, responseMs: null, httpsRedirect: null, error: null };

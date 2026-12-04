@@ -91,7 +91,7 @@ function detectRegressions(site, cur, prev, history) {
     }
   }
 
-  // Lighthouse: compare to the 7-day median to ride out normal run-to-run noise.
+  // Lighthouse: compare to the median of the last 7 runs to ride out normal run-to-run noise.
   const recent = history.slice(-7);
   if (recent.length) {
     const drops = [];
@@ -100,7 +100,7 @@ function detectRegressions(site, cur, prev, history) {
       const base = median(recent.map((h) => h.scores?.[device]?.[cat]));
       if (now != null && base != null && base - now >= A.scoreDrop) drops.push(`${device} ${cat}: ${base} → ${now} (−${base - now})`);
     }
-    if (drops.length) add('warning', 'score-drop', `Lighthouse scores dropped ${A.scoreDrop}+ points vs 7-day median`, drops);
+    if (drops.length) add('warning', 'score-drop', `Lighthouse scores dropped ${A.scoreDrop}+ points vs median of last 7 runs`, drops);
     const lcpBase = median(recent.map((h) => h.metrics?.mobile?.lcp));
     const lcp = s.metrics?.mobile?.lcp;
     if (lcp != null && lcpBase != null && lcp - lcpBase >= A.lcpIncreaseMs) add('warning', 'lcp', `Mobile LCP slowed from ${(lcpBase / 1000).toFixed(1)}s to ${(lcp / 1000).toFixed(1)}s`);
@@ -122,6 +122,6 @@ function detectRegressions(site, cur, prev, history) {
   const newMobile = diff('mobile', (m) => `${m.type}|${m.url}`);
   if (newMobile.length) add('info', 'mobile', `${newMobile.length} new mobile layout issue(s)`, newMobile.map((m) => `${m.message} — ${m.url}`));
   const changed = (cur.screenshots || []).filter((x) => x.changePercent >= A.visualChangePercent);
-  if (changed.length) add('info', 'visual', `${changed.length} page(s) look noticeably different from yesterday`, changed.map((x) => `${x.url} (${x.device}): ${x.changePercent}% of pixels changed`));
+  if (changed.length) add('info', 'visual', `${changed.length} page(s) look noticeably different since the last run`, changed.map((x) => `${x.url} (${x.device}): ${x.changePercent}% of pixels changed`));
   return out;
 }

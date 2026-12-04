@@ -90,7 +90,8 @@ function render(r, history, alerts) {
   const trends = h('div', { class: 'card' });
   let range = 90;
   const drawTrends = () => {
-    const hs = history.slice(-range);
+    const cutoff = new Date(Date.now() - range * 86400000).toISOString().slice(0, 10);
+    const hs = history.filter((x) => x.date >= cutoff); // calendar days, not run count
     const dates = hs.map((x) => x.date);
     const seg = h('div', { class: 'seg', role: 'group', 'aria-label': 'Date range' }, [7, 30, 90].map((d) => h('button', { 'aria-pressed': String(d === range), onclick: () => { range = d; drawTrends(); } }, `${d} days`)));
     const scoreSeries = [
@@ -106,7 +107,7 @@ function render(r, history, alerts) {
     const lcpSeries = [{ name: 'LCP · mobile', color: 'var(--series-1)', values: hs.map((x) => x.metrics?.mobile?.lcp ?? null) }];
     const c1 = h('div'), c2 = h('div'), c3 = h('div');
     trends.replaceChildren(
-      h('div', { class: 'spread' }, h('div', {}, h('h2', {}, 'Trends'), h('div', { class: 'small muted' }, `${history.length} daily run${history.length === 1 ? '' : 's'} recorded · kept for 90 days`)), seg),
+      h('div', { class: 'spread' }, h('div', {}, h('h2', {}, 'Trends'), h('div', { class: 'small muted' }, `${history.length} run${history.length === 1 ? '' : 's'} recorded · kept for 90 days`)), seg),
       h('h3', { style: 'margin-top:12px' }, 'Scores'), legend(scoreSeries), c1,
       h('div', { class: 'grid cols-2', style: 'margin-top:20px' },
         h('div', {}, h('h3', {}, 'Mobile Largest Contentful Paint'), h('div', { class: 'legend' }, h('span', {}, 'Good ≤ 2.5 s · Poor > 4 s')), c2),

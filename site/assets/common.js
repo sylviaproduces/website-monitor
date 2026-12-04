@@ -107,7 +107,7 @@ export function lineChart(container, { dates, series, yMin = 0, yMax, fmt = (v) 
   container.replaceChildren();
   container.classList.add('chart');
   if (dates.length < 2) {
-    container.append(h('div', { class: 'empty small' }, dates.length ? 'One data point so far — the trend line appears after the next daily run.' : 'No history yet.'));
+    container.append(h('div', { class: 'empty small' }, dates.length ? 'One data point so far — the trend line appears after the next scheduled run.' : 'No history yet.'));
     return;
   }
   const W = Math.max(320, container.clientWidth || 640), H = height;

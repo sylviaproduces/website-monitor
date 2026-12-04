@@ -1,10 +1,10 @@
 # Website Monitor
 
-Daily health checks for your websites, a GTmetrix/Lighthouse-style dashboard, and GitHub issues when something gets worse. It runs on **GitHub Actions** and is hosted on **GitHub Pages**, so there are no servers and no cost for a public repo.
+Scheduled health checks for your websites, a GTmetrix/Lighthouse-style dashboard, and GitHub issues when something gets worse. It runs on **GitHub Actions** and is hosted on **GitHub Pages**, so there are no servers and no cost for a public repo.
 
 ![Dashboard overview](docs/overview.png)
 
-**Each site is checked every day for:**
+**Each site is checked every Monday, Wednesday and Friday for:**
 
 | Area | What's checked |
 |---|---|
@@ -16,7 +16,7 @@ Daily health checks for your websites, a GTmetrix/Lighthouse-style dashboard, an
 | SEO | Missing or duplicate titles and descriptions, h1 problems, canonical, `lang`, viewport, accidental `noindex`, robots.txt and sitemap.xml |
 | Mobile | Horizontal overflow at 390 px wide, and tap targets smaller than 24×24 px |
 | Availability | The homepage responds, HTTP redirects to HTTPS, and the SSL certificate is valid and not close to expiry |
-| Screenshots | Mobile and desktop captures of key pages, with a pixel diff against the previous day |
+| Screenshots | Mobile and desktop captures of key pages, with a pixel diff against the previous run |
 
 Trends are kept for **90 days**. If anything regresses, the workflow opens **one GitHub issue per site**. If that issue is still open the next time the site regresses, it adds a comment to it.
 
@@ -34,18 +34,18 @@ Trends are kept for **90 days**. If anything regresses, the workflow opens **one
 4. **Run it once.** Open the **Actions** tab, choose **Site checks**, then **Run workflow**.
 5. When the run finishes, open `https://sylviaproduces.github.io/website-monitor/`. The link is also on the run's summary page.
 
-After that, it runs every day at 9:17 AM Pacific. To change the time, edit `cron` (and `timezone`) in `.github/workflows/site-checks.yml`. You can also run a single site from **Run workflow** by entering its slug.
+After that, it runs every Monday, Wednesday and Friday at 9:17 AM Pacific. To change the time, edit `cron` (and `timezone`) in `.github/workflows/site-checks.yml`. You can also run a single site from **Run workflow** by entering its slug.
 
 ### Why public? (free tier)
 - **Public repos** get unlimited free Actions minutes and free Pages hosting.
-- **Private repos** need a paid plan for Pages. The free 2,000 Actions minutes per month also won't cover daily full crawls of 3–5 sites: each site takes about 10–25 minutes at 300 pages, so roughly 1,500–3,500 minutes a month.
+- **Private repos** need a paid plan for Pages. The free 2,000 Actions minutes per month may not cover full crawls of 3–5 sites: each site takes about 10–25 minutes at 300 pages, so roughly 500–1,500 minutes a month at three runs a week.
 
 Since you plan to share the reports, public works well. Everything the checker collects is already public on your sites.
 
 ## How it works
 
 ```
- daily cron ─► plan ─► check (1 parallel job per site) ─► publish
+ cron (M/W/F) ─► plan ─► check (1 parallel job per site) ─► publish
                          │ crawl + axe + link check        │ merge into `data` branch, 90-day history
                          │ screenshots + visual diff        │ detect regressions → GitHub issues
                          │ Lighthouse mobile + desktop      │ deploy site/ + data/ to GitHub Pages
@@ -75,13 +75,13 @@ Values in `defaults` apply to every site. Any key can also be set on an individu
 | `accessibilityScan` | true | Run axe-core on every page |
 | `oversizedImageKB` | 300 | Size above which an image is flagged as heavy |
 | `crawlConcurrency` | 4 | Pages audited in parallel |
-| `alerts.scoreDrop` | 10 | Alert when a Lighthouse category falls this many points below its 7-day median |
-| `alerts.lcpIncreaseMs` | 1000 | Alert when mobile LCP is this much slower than its 7-day median |
+| `alerts.scoreDrop` | 10 | Alert when a Lighthouse category falls this many points below its median over the last 7 runs |
+| `alerts.lcpIncreaseMs` | 1000 | Alert when mobile LCP is this much slower than its median over the last 7 runs |
 | `alerts.sslDaysWarning` | 14 | Alert when the certificate expires within this many days |
-| `alerts.visualChangePercent` | 15 | Alert when this share of a screenshot's pixels changed since yesterday |
+| `alerts.visualChangePercent` | 15 | Alert when this share of a screenshot's pixels changed since the previous run |
 | `alerts.newBrokenLinks` / `newConsoleErrors` / `newA11yViolations` | 1 | Minimum number of *new* items needed to trigger an alert |
 
-**What counts as a regression:** the site goes down, the SSL certificate becomes invalid or nears expiry, scores drop or LCP slows compared with the 7-day median (the median smooths out normal Lighthouse noise), or new broken links, broken images, JS errors, accessibility rules, mobile issues or large visual changes appear. Problems that already existed don't re-alert every day. They stay visible on the dashboard instead.
+**What counts as a regression:** the site goes down, the SSL certificate becomes invalid or nears expiry, scores drop or LCP slows compared with the median of the last 7 runs (the median smooths out normal Lighthouse noise), or new broken links, broken images, JS errors, accessibility rules, mobile issues or large visual changes appear. Problems that already existed don't re-alert on every run. They stay visible on the dashboard instead.
 
 **Health score (0–100):** 60% comes from Lighthouse (the four categories averaged, with mobile weighted at 60% and desktop at 40%). The other 40% comes from crawl findings, which lose points per broken link or image, JS error, accessibility rule, mobile issue and SEO issue, with a cap for each category. A site that is down scores 0. An invalid SSL certificate caps the score at 40.
 

@@ -2,7 +2,8 @@ name: Site checks
 
 on:
   schedule:
-    - cron: '17 13 * * *'   # daily 13:17 UTC (5:17 AM Pacific in winter, 6:17 AM in summer)
+    - cron: '17 9 * * *'    # daily at 9:17 AM Pacific, adjusted for daylight saving
+      timezone: 'America/Los_Angeles'
   workflow_dispatch:
     inputs:
       site:

@@ -34,7 +34,7 @@ Trends are kept for **90 days**. If anything regresses, the workflow opens **one
 4. **Run it once.** Open the **Actions** tab, choose **Site checks**, then **Run workflow**.
 5. When the run finishes, open `https://sylviaproduces.github.io/website-monitor/`. The link is also on the run's summary page.
 
-After that, it runs every day at 13:17 UTC. To change the time, edit `cron` in `.github/workflows/site-checks.yml`. You can also run a single site from **Run workflow** by entering its slug.
+After that, it runs every day at 9:17 AM Pacific. To change the time, edit `cron` (and `timezone`) in `.github/workflows/site-checks.yml`. You can also run a single site from **Run workflow** by entering its slug.
 
 ### Why public? (free tier)
 - **Public repos** get unlimited free Actions minutes and free Pages hosting.

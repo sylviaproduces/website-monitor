@@ -1,0 +1,162 @@
+name: Site checks
+
+on:
+  schedule:
+    - cron: '17 13 * * *'   # daily 13:17 UTC (5:17 AM Pacific in winter, 6:17 AM in summer)
+  workflow_dispatch:
+    inputs:
+      site:
+        description: 'Only check this site (its slug, e.g. "my-blog"). Leave blank for all sites.'
+        required: false
+        default: ''
+  push:
+    branches: [main]
+    paths: ['site/**']        # dashboard code changed → republish without re-running checks
+
+permissions:
+  contents: write   # push results to the `data` branch
+  issues: write     # open regression issues
+  pages: write      # deploy the dashboard
+  id-token: write
+
+concurrency:
+  group: site-checks
+  cancel-in-progress: false
+
+env:
+  FORCE_COLOR: '1'
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      sites: ${{ steps.list.outputs.sites }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: list
+        env:
+          ONLY: ${{ github.event.inputs.site }}
+        run: |
+          node --input-type=module -e "
+            import { loadConfig } from './scripts/lib/config.mjs';
+            const { sites } = await loadConfig();
+            const only = process.env.ONLY?.trim();
+            const slugs = sites.map(s => s.slug).filter(s => !only || s === only);
+            if (!slugs.length) { console.error('No matching sites: ' + only); process.exit(1); }
+            console.log('Sites:', slugs.join(', '));
+            await import('node:fs').then(fs => fs.appendFileSync(process.env.GITHUB_OUTPUT, 'sites=' + JSON.stringify(slugs) + '\n'));
+          "
+
+  check:
+    needs: plan
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        site: ${{ fromJson(needs.plan.outputs.sites) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+
+      - name: Locate Chrome
+        run: |
+          if command -v google-chrome >/dev/null; then
+            echo "CHROME_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          else
+            npx playwright install --with-deps chromium
+          fi
+
+      - name: Fetch previous results (for screenshot diffs)
+        run: |
+          git clone --quiet --depth 1 --branch data \
+            "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data \
+            || echo "No data branch yet — first run."
+
+      - name: Check ${{ matrix.site }}
+        run: node scripts/check-site.mjs --site "${{ matrix.site }}" --prev "data/sites/${{ matrix.site }}"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results-${{ matrix.site }}
+          path: results/
+          retention-days: 3
+          if-no-files-found: ignore
+
+  publish:
+    needs: [plan, check]
+    if: ${{ !cancelled() && needs.plan.result == 'success' }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Fetch stored data
+        run: |
+          git clone --quiet --depth 1 --branch data \
+            "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data \
+            || mkdir -p data
+          rm -rf data/.git
+
+      - uses: actions/download-artifact@v4
+        if: github.event_name != 'push'
+        with:
+          pattern: results-*
+          path: results
+          merge-multiple: true
+
+      - name: Merge results, update 90-day history, detect regressions
+        if: github.event_name != 'push'
+        run: node scripts/aggregate.mjs
+
+      - name: Save data branch
+        if: github.event_name != 'push'
+        working-directory: data
+        run: |
+          # One fresh commit each day: history lives in history.json, so old git
+          # commits (and old screenshots) are dropped to keep the repo small.
+          git init --quiet -b data
+          git add -A
+          git -c user.name="site-checker" -c user.email="site-checker@users.noreply.github.com" \
+            commit --quiet -m "Results $(date -u +%F)"
+          git push --quiet --force \
+            "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data
+          rm -rf .git
+
+      - name: Open GitHub issues for regressions
+        if: github.event_name != 'push'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          DASHBOARD_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+        run: node scripts/create-issues.mjs data/alerts.json
+
+      - name: Assemble dashboard
+        run: |
+          mkdir -p _site
+          cp -r site/. _site/
+          cp -r data _site/data
+          touch _site/.nojekyll
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4

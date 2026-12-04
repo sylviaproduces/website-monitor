@@ -1,0 +1,27 @@
+{
+  "title": "Website Health",
+  "defaults": {
+    "maxPages": 300,
+    "lighthousePages": 6,
+    "screenshotPages": 3,
+    "checkExternalLinks": true
+  },
+  "sites": [
+    {
+      "name": "My Main Site",
+      "url": "https://www.example.com/",
+      "keyPages": ["/pricing", "/contact"]
+    },
+    {
+      "name": "My Blog",
+      "url": "https://blog.example.com/",
+      "exclude": ["/tag/", "/page/", "?replytocom="]
+    },
+    {
+      "name": "My Shop",
+      "url": "https://shop.example.com/",
+      "maxPages": 500,
+      "exclude": ["/cart", "/checkout", "/account"]
+    }
+  ]
+}

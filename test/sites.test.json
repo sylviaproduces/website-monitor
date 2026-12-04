@@ -1,0 +1,8 @@
+{
+  "title": "Fixture Health",
+  "defaults": { "maxPages": 50, "lighthousePages": 2, "screenshotPages": 2 },
+  "sites": [
+    { "name": "Fixture Co", "url": "http://localhost:8080/", "keyPages": ["/pricing"] },
+    { "name": "Down Site", "url": "http://localhost:8099/" }
+  ]
+}

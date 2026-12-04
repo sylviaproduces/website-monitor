@@ -8,20 +8,21 @@
   },
   "sites": [
     {
-      "name": "My Main Site",
-      "url": "https://www.example.com/",
-      "keyPages": ["/pricing", "/contact"]
+      "name": "Bloom Visuals",
+      "url": "https://bloomvisuals.tv/"
     },
     {
-      "name": "My Blog",
-      "url": "https://blog.example.com/",
-      "exclude": ["/tag/", "/page/", "?replytocom="]
+      "name": "Bloom Visually",
+      "url": "https://bloomvisually.com/"
     },
     {
-      "name": "My Shop",
-      "url": "https://shop.example.com/",
-      "maxPages": 500,
-      "exclude": ["/cart", "/checkout", "/account"]
+      "name": "Watch The Score",
+      "url": "https://watchthescoremovie.com/"
+    },
+    {
+      "name": "Sylvia Produces",
+      "url": "https://sylviaproduces.github.io/",
+      "exclude": ["/website-monitor/"]
     }
   ]
 }

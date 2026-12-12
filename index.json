@@ -1,0 +1,343 @@
+{
+ "title": "Website Health",
+ "generatedAt": "2026-12-12T08:52:29.225Z",
+ "historyDays": 90,
+ "sites": [
+  {
+   "slug": "bloom-visuals",
+   "name": "Bloom Visuals",
+   "url": "https://bloomvisuals.tv/",
+   "checkedAt": "2026-12-12T08:52:14.411Z",
+   "stale": false,
+   "summary": {
+    "health": 82,
+    "scores": {
+     "mobile": {
+      "performance": 60,
+      "accessibility": 82,
+      "best-practices": 100,
+      "seo": 92
+     },
+     "desktop": {
+      "performance": 81,
+      "accessibility": 82,
+      "best-practices": 100,
+      "seo": 92
+     }
+    },
+    "metrics": {
+     "mobile": {
+      "lcp": 7816,
+      "cls": 0.231,
+      "tbt": 34,
+      "fcp": 1584,
+      "ttfb": 43,
+      "bytes": 1946035
+     },
+     "desktop": {
+      "lcp": 1693,
+      "cls": 0.19,
+      "tbt": 0,
+      "fcp": 509,
+      "ttfb": 63,
+      "bytes": 1982118
+     }
+    },
+    "counts": {
+     "brokenLinksInternal": 0,
+     "brokenLinksExternal": 0,
+     "unverifiedLinks": 3,
+     "brokenImages": 0,
+     "oversizedImages": 11,
+     "consoleErrors": 0,
+     "failedRequests": 0,
+     "seo": 0,
+     "a11yRules": 3,
+     "a11ySerious": 2,
+     "a11yNodes": 29,
+     "mobile": 5,
+     "visualChanges": 0,
+     "brokenLinks": 0
+    },
+    "up": true,
+    "sslDays": 47
+   },
+   "pagesCrawled": 5,
+   "alerts": 0,
+   "trend": [
+    {
+     "date": "2026-12-04",
+     "health": 81,
+     "perfMobile": 59
+    },
+    {
+     "date": "2026-12-08",
+     "health": 81,
+     "perfMobile": 58
+    },
+    {
+     "date": "2026-12-10",
+     "health": 81,
+     "perfMobile": 58
+    },
+    {
+     "date": "2026-12-12",
+     "health": 82,
+     "perfMobile": 60
+    }
+   ]
+  },
+  {
+   "slug": "bloom-visually",
+   "name": "Bloom Visually",
+   "url": "https://bloomvisually.com/",
+   "checkedAt": "2026-12-12T08:51:07.813Z",
+   "stale": false,
+   "summary": {
+    "health": 90,
+    "scores": {
+     "mobile": {
+      "performance": 49,
+      "accessibility": 82,
+      "best-practices": 100,
+      "seo": 92
+     },
+     "desktop": {
+      "performance": 76,
+      "accessibility": 82,
+      "best-practices": 100,
+      "seo": 92
+     }
+    },
+    "metrics": {
+     "mobile": {
+      "lcp": 11077,
+      "cls": 0.228,
+      "tbt": 75,
+      "fcp": 3497,
+      "ttfb": 76,
+      "bytes": 2590372
+     },
+     "desktop": {
+      "lcp": 2159,
+      "cls": 0.171,
+      "tbt": 0,
+      "fcp": 875,
+      "ttfb": 71,
+      "bytes": 2588792
+     }
+    },
+    "counts": {
+     "brokenLinksInternal": 0,
+     "brokenLinksExternal": 0,
+     "unverifiedLinks": 0,
+     "brokenImages": 0,
+     "oversizedImages": 0,
+     "consoleErrors": 0,
+     "failedRequests": 0,
+     "seo": 0,
+     "a11yRules": 0,
+     "a11ySerious": 0,
+     "a11yNodes": 0,
+     "mobile": 0,
+     "visualChanges": 0,
+     "brokenLinks": 0
+    },
+    "up": true,
+    "sslDays": 85
+   },
+   "pagesCrawled": 1,
+   "alerts": 1,
+   "trend": [
+    {
+     "date": "2026-12-04",
+     "health": 90,
+     "perfMobile": 54
+    },
+    {
+     "date": "2026-12-08",
+     "health": 0,
+     "perfMobile": null
+    },
+    {
+     "date": "2026-12-10",
+     "health": 90,
+     "perfMobile": 54
+    },
+    {
+     "date": "2026-12-12",
+     "health": 90,
+     "perfMobile": 49
+    }
+   ]
+  },
+  {
+   "slug": "watch-the-score",
+   "name": "Watch The Score",
+   "url": "https://watchthescoremovie.com/",
+   "checkedAt": "2026-12-12T08:50:56.686Z",
+   "stale": false,
+   "summary": {
+    "health": 98,
+    "scores": {
+     "mobile": {
+      "performance": 97,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 92
+     },
+     "desktop": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 92
+     }
+    },
+    "metrics": {
+     "mobile": {
+      "lcp": 2407,
+      "cls": 0,
+      "tbt": 0,
+      "fcp": 1729,
+      "ttfb": 164,
+      "bytes": 219124
+     },
+     "desktop": {
+      "lcp": 731,
+      "cls": 0.001,
+      "tbt": 0,
+      "fcp": 586,
+      "ttfb": 169,
+      "bytes": 218267
+     }
+    },
+    "counts": {
+     "brokenLinksInternal": 0,
+     "brokenLinksExternal": 0,
+     "unverifiedLinks": 0,
+     "brokenImages": 0,
+     "oversizedImages": 0,
+     "consoleErrors": 0,
+     "failedRequests": 0,
+     "seo": 1,
+     "a11yRules": 0,
+     "a11ySerious": 0,
+     "a11yNodes": 0,
+     "mobile": 0,
+     "visualChanges": 0,
+     "brokenLinks": 0
+    },
+    "up": true,
+    "sslDays": 58
+   },
+   "pagesCrawled": 1,
+   "alerts": 0,
+   "trend": [
+    {
+     "date": "2026-12-04",
+     "health": 98,
+     "perfMobile": 97
+    },
+    {
+     "date": "2026-12-08",
+     "health": 98,
+     "perfMobile": 97
+    },
+    {
+     "date": "2026-12-10",
+     "health": 98,
+     "perfMobile": 97
+    },
+    {
+     "date": "2026-12-12",
+     "health": 98,
+     "perfMobile": 97
+    }
+   ]
+  },
+  {
+   "slug": "sylvia-produces",
+   "name": "Sylvia Produces",
+   "url": "https://sylviaproduces.github.io/",
+   "checkedAt": "2026-12-12T08:51:51.021Z",
+   "stale": false,
+   "summary": {
+    "health": 89,
+    "scores": {
+     "mobile": {
+      "performance": 96,
+      "accessibility": 96,
+      "best-practices": 100,
+      "seo": 100
+     },
+     "desktop": {
+      "performance": 100,
+      "accessibility": 91,
+      "best-practices": 100,
+      "seo": 100
+     }
+    },
+    "metrics": {
+     "mobile": {
+      "lcp": 2211,
+      "cls": 0,
+      "tbt": 0,
+      "fcp": 923,
+      "ttfb": 64,
+      "bytes": 1226208
+     },
+     "desktop": {
+      "lcp": 544,
+      "cls": 0,
+      "tbt": 0,
+      "fcp": 247,
+      "ttfb": 21,
+      "bytes": 1226184
+     }
+    },
+    "counts": {
+     "brokenLinksInternal": 0,
+     "brokenLinksExternal": 0,
+     "unverifiedLinks": 0,
+     "brokenImages": 0,
+     "oversizedImages": 2,
+     "consoleErrors": 0,
+     "failedRequests": 0,
+     "seo": 9,
+     "a11yRules": 2,
+     "a11ySerious": 2,
+     "a11yNodes": 8,
+     "mobile": 7,
+     "visualChanges": 0,
+     "brokenLinks": 0
+    },
+    "up": true,
+    "sslDays": 76
+   },
+   "pagesCrawled": 7,
+   "alerts": 0,
+   "trend": [
+    {
+     "date": "2026-12-04",
+     "health": 89,
+     "perfMobile": 94
+    },
+    {
+     "date": "2026-12-08",
+     "health": 89,
+     "perfMobile": 94
+    },
+    {
+     "date": "2026-12-10",
+     "health": 89,
+     "perfMobile": 94
+    },
+    {
+     "date": "2026-12-12",
+     "health": 89,
+     "perfMobile": 96
+    }
+   ]
+  }
+ ]
+}

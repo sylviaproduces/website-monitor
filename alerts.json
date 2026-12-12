@@ -1,0 +1,20 @@
+{
+ "generatedAt": "2026-12-12T08:52:29.225Z",
+ "sites": [
+  {
+   "slug": "bloom-visually",
+   "name": "Bloom Visually",
+   "url": "https://bloomvisually.com/",
+   "health": 90,
+   "alerts": [
+    {
+     "severity": "warning",
+     "kind": "lcp",
+     "title": "Mobile LCP slowed from 10.0s to 11.1s",
+     "items": [],
+     "more": 0
+    }
+   ]
+  }
+ ]
+}

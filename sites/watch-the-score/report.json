@@ -1,0 +1,206 @@
+{
+ "version": 1,
+ "site": {
+  "name": "Watch The Score",
+  "url": "https://watchthescoremovie.com/",
+  "slug": "watch-the-score"
+ },
+ "checkedAt": "2026-12-12T08:50:56.686Z",
+ "durationSec": 32,
+ "uptime": {
+  "ok": true,
+  "status": 200,
+  "responseMs": 897,
+  "httpsRedirect": true,
+  "error": null
+ },
+ "ssl": {
+  "applicable": true,
+  "valid": true,
+  "error": null,
+  "validTo": "2027-02-08T14:46:47.000Z",
+  "daysRemaining": 58,
+  "issuer": "Google Trust Services"
+ },
+ "crawl": {
+  "pagesCrawled": 1,
+  "limitHit": false,
+  "maxPages": 300,
+  "skipped": {
+   "robots": 0,
+   "excluded": 0
+  },
+  "robotsFound": true,
+  "sitemapFound": true,
+  "sitemapUrls": 1,
+  "externalLinks": 2,
+  "avgLoadMs": 953
+ },
+ "pages": [
+  {
+   "url": "https://watchthescoremovie.com/",
+   "depth": 0,
+   "status": 200,
+   "loadMs": 953,
+   "title": "The Score Trailer",
+   "error": null
+  }
+ ],
+ "issues": {
+  "consoleErrors": [],
+  "failedRequests": [],
+  "brokenImages": [],
+  "oversizedImages": [],
+  "seo": [
+   {
+    "type": "description-length",
+    "message": "Meta description is 33 chars (aim for 50–160)",
+    "url": "https://watchthescoremovie.com/",
+    "foundOn": [
+     "https://watchthescoremovie.com/"
+    ],
+    "occurrences": 1
+   }
+  ],
+  "mobile": [],
+  "a11y": [],
+  "brokenLinks": [],
+  "unverifiedLinks": []
+ },
+ "lighthouse": [
+  {
+   "url": "https://watchthescoremovie.com/",
+   "mobile": {
+    "scores": {
+     "performance": 97,
+     "accessibility": 100,
+     "best-practices": 100,
+     "seo": 92
+    },
+    "metrics": {
+     "fcp": 1728.6799999999998,
+     "lcp": 2406.5669999999996,
+     "tbt": 0,
+     "cls": 0,
+     "si": 1728.6799999999998,
+     "ttfb": 164,
+     "bytes": 219124,
+     "requests": 17
+    },
+    "opportunities": [
+     {
+      "id": "render-blocking-insight",
+      "title": "Render-blocking requests",
+      "savingsMs": 750,
+      "savingsBytes": null,
+      "display": "Est savings of 770 ms"
+     }
+    ],
+    "finalUrl": "https://watchthescoremovie.com/",
+    "warnings": [],
+    "report": "lighthouse/home-mobile.html"
+   },
+   "desktop": {
+    "scores": {
+     "performance": 100,
+     "accessibility": 100,
+     "best-practices": 100,
+     "seo": 92
+    },
+    "metrics": {
+     "fcp": 586.25,
+     "lcp": 731.29895,
+     "tbt": 0,
+     "cls": 0.0010986997635933809,
+     "si": 586.25,
+     "ttfb": 169,
+     "bytes": 218267,
+     "requests": 17
+    },
+    "opportunities": [
+     {
+      "id": "render-blocking-insight",
+      "title": "Render-blocking requests",
+      "savingsMs": 250,
+      "savingsBytes": null,
+      "display": "Est savings of 230 ms"
+     }
+    ],
+    "finalUrl": "https://watchthescoremovie.com/",
+    "warnings": [],
+    "report": "lighthouse/home-desktop.html"
+   }
+  }
+ ],
+ "screenshots": [
+  {
+   "url": "https://watchthescoremovie.com/",
+   "device": "desktop",
+   "image": "screenshots/home-desktop.jpg",
+   "thumb": "screenshots/home-desktop.thumb.png",
+   "changePercent": 0,
+   "diff": null
+  },
+  {
+   "url": "https://watchthescoremovie.com/",
+   "device": "mobile",
+   "image": "screenshots/home-mobile.jpg",
+   "thumb": "screenshots/home-mobile.thumb.png",
+   "changePercent": 0,
+   "diff": null
+  }
+ ],
+ "summary": {
+  "health": 98,
+  "scores": {
+   "mobile": {
+    "performance": 97,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 92
+   },
+   "desktop": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 92
+   }
+  },
+  "metrics": {
+   "mobile": {
+    "lcp": 2407,
+    "cls": 0,
+    "tbt": 0,
+    "fcp": 1729,
+    "ttfb": 164,
+    "bytes": 219124
+   },
+   "desktop": {
+    "lcp": 731,
+    "cls": 0.001,
+    "tbt": 0,
+    "fcp": 586,
+    "ttfb": 169,
+    "bytes": 218267
+   }
+  },
+  "counts": {
+   "brokenLinksInternal": 0,
+   "brokenLinksExternal": 0,
+   "unverifiedLinks": 0,
+   "brokenImages": 0,
+   "oversizedImages": 0,
+   "consoleErrors": 0,
+   "failedRequests": 0,
+   "seo": 1,
+   "a11yRules": 0,
+   "a11ySerious": 0,
+   "a11yNodes": 0,
+   "mobile": 0,
+   "visualChanges": 0,
+   "brokenLinks": 0
+  },
+  "up": true,
+  "sslDays": 58
+ }
+}

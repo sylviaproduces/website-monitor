@@ -1,0 +1,250 @@
+{
+ "version": 1,
+ "site": {
+  "name": "Bloom Visually",
+  "url": "https://bloomvisually.com/",
+  "slug": "bloom-visually"
+ },
+ "checkedAt": "2026-12-25T21:59:44.325Z",
+ "durationSec": 33,
+ "uptime": {
+  "ok": true,
+  "status": 200,
+  "responseMs": 943,
+  "httpsRedirect": true,
+  "error": null
+ },
+ "ssl": {
+  "applicable": true,
+  "valid": true,
+  "error": null,
+  "validTo": "2027-03-08T05:27:47.000Z",
+  "daysRemaining": 72,
+  "issuer": "Let's Encrypt"
+ },
+ "crawl": {
+  "pagesCrawled": 1,
+  "limitHit": false,
+  "maxPages": 300,
+  "skipped": {
+   "robots": 0,
+   "excluded": 0
+  },
+  "robotsFound": false,
+  "sitemapFound": false,
+  "sitemapUrls": 0,
+  "externalLinks": 0,
+  "avgLoadMs": 0
+ },
+ "pages": [
+  {
+   "url": "https://bloomvisually.com/",
+   "depth": 0,
+   "status": 200,
+   "loadMs": 849,
+   "title": null,
+   "error": null,
+   "redirectedTo": "https://bloomvisuals.tv/"
+  }
+ ],
+ "issues": {
+  "consoleErrors": [],
+  "failedRequests": [],
+  "brokenImages": [],
+  "oversizedImages": [],
+  "seo": [],
+  "mobile": [],
+  "a11y": [],
+  "brokenLinks": [],
+  "unverifiedLinks": []
+ },
+ "lighthouse": [
+  {
+   "url": "https://bloomvisually.com/",
+   "mobile": {
+    "scores": {
+     "performance": 57,
+     "accessibility": 82,
+     "best-practices": 100,
+     "seo": 92
+    },
+    "metrics": {
+     "fcp": 2602.6099999999997,
+     "lcp": 6063.973999999999,
+     "tbt": 40,
+     "cls": 0.22773661051636906,
+     "si": 6212.562396296457,
+     "ttfb": 267,
+     "bytes": 789939,
+     "requests": 80
+    },
+    "opportunities": [
+     {
+      "id": "unused-javascript",
+      "title": "Reduce unused JavaScript",
+      "savingsMs": 1100,
+      "savingsBytes": 160611,
+      "display": "Est savings of 157 KiB"
+     },
+     {
+      "id": "redirects",
+      "title": "Avoid multiple page redirects",
+      "savingsMs": 936,
+      "savingsBytes": null,
+      "display": "Est savings of 940 ms"
+     },
+     {
+      "id": "render-blocking-insight",
+      "title": "Render-blocking requests",
+      "savingsMs": 800,
+      "savingsBytes": null,
+      "display": "Est savings of 790 ms"
+     },
+     {
+      "id": "document-latency-insight",
+      "title": "Document request latency",
+      "savingsMs": 200,
+      "savingsBytes": null,
+      "display": "Est savings of 190 ms"
+     },
+     {
+      "id": "image-delivery-insight",
+      "title": "Improve image delivery",
+      "savingsMs": 150,
+      "savingsBytes": null,
+      "display": "Est savings of 90 KiB"
+     }
+    ],
+    "finalUrl": "https://bloomvisuals.tv/",
+    "warnings": [
+     "The page may not be loading as expected because your test URL (https://bloomvisually.com/) was redirected to https://bloomvisuals.tv/. Try testing the second URL directly."
+    ],
+    "report": "lighthouse/home-mobile.html"
+   },
+   "desktop": {
+    "scores": {
+     "performance": 80,
+     "accessibility": 82,
+     "best-practices": 100,
+     "seo": 92
+    },
+    "metrics": {
+     "fcp": 873.3135,
+     "lcp": 1652.9977000000001,
+     "tbt": 0,
+     "cls": 0.1749921728364963,
+     "si": 2439.4119490512894,
+     "ttfb": 72,
+     "bytes": 1145337,
+     "requests": 84
+    },
+    "opportunities": [
+     {
+      "id": "redirects",
+      "title": "Avoid multiple page redirects",
+      "savingsMs": 372,
+      "savingsBytes": null,
+      "display": "Est savings of 370 ms"
+     },
+     {
+      "id": "unused-javascript",
+      "title": "Reduce unused JavaScript",
+      "savingsMs": 240,
+      "savingsBytes": 157329,
+      "display": "Est savings of 154 KiB"
+     },
+     {
+      "id": "document-latency-insight",
+      "title": "Document request latency",
+      "savingsMs": 200,
+      "savingsBytes": null,
+      "display": "Est savings of 180 ms"
+     },
+     {
+      "id": "render-blocking-insight",
+      "title": "Render-blocking requests",
+      "savingsMs": 200,
+      "savingsBytes": null,
+      "display": "Est savings of 190 ms"
+     }
+    ],
+    "finalUrl": "https://bloomvisuals.tv/",
+    "warnings": [
+     "The page may not be loading as expected because your test URL (https://bloomvisually.com/) was redirected to https://bloomvisuals.tv/. Try testing the second URL directly."
+    ],
+    "report": "lighthouse/home-desktop.html"
+   }
+  }
+ ],
+ "screenshots": [
+  {
+   "url": "https://bloomvisually.com/",
+   "device": "desktop",
+   "image": "screenshots/home-desktop.jpg",
+   "thumb": "screenshots/home-desktop.thumb.png",
+   "changePercent": 0,
+   "diff": null
+  },
+  {
+   "url": "https://bloomvisually.com/",
+   "device": "mobile",
+   "image": "screenshots/home-mobile.jpg",
+   "thumb": "screenshots/home-mobile.thumb.png",
+   "changePercent": 0,
+   "diff": null
+  }
+ ],
+ "summary": {
+  "health": 91,
+  "scores": {
+   "mobile": {
+    "performance": 57,
+    "accessibility": 82,
+    "best-practices": 100,
+    "seo": 92
+   },
+   "desktop": {
+    "performance": 80,
+    "accessibility": 82,
+    "best-practices": 100,
+    "seo": 92
+   }
+  },
+  "metrics": {
+   "mobile": {
+    "lcp": 6064,
+    "cls": 0.228,
+    "tbt": 40,
+    "fcp": 2603,
+    "ttfb": 267,
+    "bytes": 789939
+   },
+   "desktop": {
+    "lcp": 1653,
+    "cls": 0.175,
+    "tbt": 0,
+    "fcp": 873,
+    "ttfb": 72,
+    "bytes": 1145337
+   }
+  },
+  "counts": {
+   "brokenLinksInternal": 0,
+   "brokenLinksExternal": 0,
+   "unverifiedLinks": 0,
+   "brokenImages": 0,
+   "oversizedImages": 0,
+   "consoleErrors": 0,
+   "failedRequests": 0,
+   "seo": 0,
+   "a11yRules": 0,
+   "a11ySerious": 0,
+   "a11yNodes": 0,
+   "mobile": 0,
+   "visualChanges": 0,
+   "brokenLinks": 0
+  },
+  "up": true,
+  "sslDays": 72
+ }
+}

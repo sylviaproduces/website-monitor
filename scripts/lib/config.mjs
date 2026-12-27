@@ -44,5 +44,5 @@ export async function loadConfig(path = 'sites.json') {
       slug: s.slug || slugify(s.name || new URL(url).hostname)
     };
   });
-  return { title: raw.title || 'Website Health', defaults, sites };
+  return { title: raw.title || 'Website Health', analyticsUrl: raw.analyticsUrl || '', defaults, sites };
 }

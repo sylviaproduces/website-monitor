@@ -14,6 +14,7 @@ try {
   ]);
   document.getElementById('brand').replaceChildren(LOGO(), index.title);
   render(report, history, alerts.sites.find((s) => s.slug === slug)?.alerts || []);
+  if (index.analyticsUrl) app.prepend(h('p', {}, ext(`${index.analyticsUrl}?s=${slug}`, 'Visitor analytics (private) ↗')));
   if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
 } catch (e) {
   app.replaceChildren(h('div', { class: 'card empty' }, h('h2', {}, 'Report not found'), h('p', {}, String(e.message)), h('a', { href: './' }, '← Back to all sites')));

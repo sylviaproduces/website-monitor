@@ -1,0 +1,20 @@
+# Private analytics dashboard
+
+`Code.gs` and `Dashboard.html` run in Google Apps Script, so visitor numbers are never published:
+only the Google account that deploys it can open it. `site/assets/track.js` is the tag on the sites.
+
+1. Sign in at https://analytics.google.com, create an account (name it e.g. "Sylvia") and accept Google's terms.
+   If it asks you to create a property, close that step; `setup` does it.
+2. At https://script.google.com choose **New project**.
+   In Project Settings, tick **Show "appsscript.json" manifest file in editor**.
+3. Replace `appsscript.json` and `Code.gs` with the files here. Add an HTML file named `Dashboard` and paste in `Dashboard.html`.
+4. Pick `setup` in the function menu, click **Run**, approve the permissions, and copy the IDs from the log.
+5. Paste the IDs into `IDS` in `site/assets/track.js`, then publish the monitor.
+6. **Deploy > New deployment > Web app**: Execute as **Me**, Who has access **Only myself**.
+7. Put the web app URL in `analyticsUrl` in `sites.json`.
+8. Add this line before `</head>` on every page of each site (bloomvisuals.tv, watchthescoremovie.com, the portfolio):
+
+   `<script async src="https://sylviaproduces.github.io/website-monitor/assets/track.js"></script>`
+
+To leave your own visits out, open each site once with `?notrack=1` on every device you use.
+If visitors from the EU or UK matter to you, add a cookie consent banner and a privacy notice.

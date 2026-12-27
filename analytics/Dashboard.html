@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site analytics</title>
+<base target="_blank">
+<style>
+:root{--page:#f6f6f4;--card:#fff;--ink:#191919;--muted:#65655f;--line:#e5e5e2;--blue:#2a78d6;--rgb:42,120,214;--prev:#a5a59e;--good:#067a1b;--bad:#b92b2c}
+@media(prefers-color-scheme:dark){:root{--page:#0f0f0f;--card:#1a1a19;--ink:#efefef;--muted:#a5a59e;--line:#31312f;--blue:#3987e5;--rgb:57,135,229;--prev:#6d6d67;--good:#4cc762;--bad:#f27b7c}}
+a{color:var(--blue)}*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:14px/1.45 system-ui,sans-serif}
+.wrap{max-width:1100px;margin:auto;padding:16px}h1{font-size:22px;margin:0}h2{font-size:18px;margin:28px 0 10px}h3{font-size:14px;margin:0 0 10px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+button,select,input{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+button{cursor:pointer}button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.sp{flex:1}.muted{color:var(--muted);font-size:12px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
+.big{font-size:28px;font-weight:650}.up{color:var(--good)}.down{color:var(--bad)}
+.row{display:grid;grid-template-columns:minmax(0,30%) minmax(0,1fr) 126px;gap:8px;align-items:center;margin:6px 0}
+.row .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fill{height:14px;border-radius:0 4px 4px 0;background:var(--blue);min-width:2px}
+.val{font-variant-numeric:tabular-nums;text-align:right;font-size:12px}
+svg{width:100%;height:auto;display:block}svg text{fill:var(--muted);font-size:11px}
+.heat{display:grid;grid-template-columns:32px repeat(24,minmax(0,1fr));gap:2px;font-size:10px;color:var(--muted)}.heat i{aspect-ratio:1;border-radius:2px}
+.todo{border-left:4px solid var(--blue)}.todo b{display:block}
+table{width:100%;border-collapse:collapse;font-size:12px}td,th{text-align:left;padding:4px;border-bottom:1px solid var(--line)}
+.banner{border:1px dashed var(--blue);border-radius:8px;padding:8px 12px;margin:8px 0}
+input{width:100%;margin:4px 0}
+@media print{button,select,.noprint{display:none!important}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar"><h1 id="title">Site analytics</h1><span class="sp"></span><a href="https://sylviaproduces.github.io/website-monitor/" class="noprint">Website health</a></div>
+  <div class="bar" id="controls"></div>
+  <div id="app" aria-live="polite"></div>
+</div>
+<script>
+const BOOT = typeof google !== 'undefined' && google.script ? <?!= boot ?> : null;
+</script>
+<script>
+const demoMode = !BOOT;
+const SITES = BOOT ? BOOT.sites : [
+  {slug:'bloom-visuals',name:'Bloom Visuals',host:'bloomvisuals.tv'},
+  {slug:'watch-the-score',name:'Watch The Score',host:'watchthescoremovie.com'},
+  {slug:'sylvia-produces',name:'Sylvia Produces',host:'sylviaproduces.github.io'}];
+let slug = BOOT ? BOOT.slug : SITES[0].slug, days = 28, seq = 0;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const num = n => Math.round(n).toLocaleString();
+const pct = n => (n * 100).toFixed(n < .1 ? 1 : 0) + '%';
+const dur = s => s < 60 ? Math.round(s) + 's' : Math.floor(s / 60) + 'm ' + Math.round(s % 60) + 's';
+const rate = (w, s) => s ? w / s : 0;
+const LABEL = {sign_up:'Email signups',watch_click:'Watch or buy clicks',generate_lead:'Inquiries'};
+const card = (title, body, cls='') => `<div class="card ${cls}"><h3>${title}</h3>${body}</div>`;
+const none = '<p class="muted">No data for this period yet.</p>';
+
+function bars(items, value, text) {
+  if (!items.length) return none;
+  const max = Math.max(1, ...items.map(value));
+  return items.map(i => `<div class="row" title="${esc(i.name)}: ${esc(text(i))}"><span class="n">${esc(i.name)}</span><div><div class="fill" style="width:${value(i) / max * 100}%"></div></div><span class="val">${esc(text(i))}</span></div>`).join('');
+}
+const winBars = items => bars(items, i => i.sessions, i => `${num(i.sessions)} visits · ${pct(rate(i.wins, i.sessions))} win`);
+
+function line(cur, prev, key, label) {
+  const W = 520, H = 180, L = 34, B = 20, max = Math.ceil(Math.max(4, ...cur.map(d => d[key]), ...(prev || []).map(d => d[key])) / 2) * 2;
+  const x = i => L + i * (W - L - 8) / Math.max(1, cur.length - 1), y = v => 8 + (H - B - 8) * (1 - v / max);
+  const path = a => a.map((d, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(d[key]).toFixed(1)).join('');
+  const day = d => d.slice(4, 6) + '/' + d.slice(6);
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${label} per day">` +
+    [0, .5, 1].map(f => `<line x1="${L}" x2="${W}" y1="${y(max * f)}" y2="${y(max * f)}" stroke="var(--line)"/><text x="0" y="${y(max * f) + 4}">${num(max * f)}</text>`).join('') +
+    (prev ? `<path d="${path(prev)}" fill="none" stroke="var(--prev)" stroke-width="2" stroke-dasharray="4 4"/>` : '') +
+    `<path d="${path(cur)}" fill="none" stroke="var(--blue)" stroke-width="2"/>` +
+    cur.map((d, i) => `<rect x="${x(i) - W / cur.length / 2}" y="0" width="${W / cur.length}" height="${H - B}" fill="transparent"><title>${day(d.date)}: ${d[key]} ${label.toLowerCase()}</title></rect>`).join('') +
+    `<text x="${L}" y="${H - 4}">${day(cur[0].date)}</text><text x="${W}" y="${H - 4}" text-anchor="end">${day(cur[cur.length - 1].date)}</text></svg>` +
+    (prev ? '<div class="muted">Solid: this period · Dashed: previous period</div>' : '');
+}
+
+function kpi(label, c, p, fmt, spark) {
+  let delta = '<span class="muted">no earlier data</span>';
+  if (p) { const ch = (c - p) / p; delta = `<span class="${ch >= 0 ? 'up' : 'down'}">${ch >= 0 ? '▲' : '▼'} ${pct(Math.abs(ch))}</span> <span class="muted">vs previous</span>`; }
+  let s = '';
+  if (spark) { const m = Math.max(1, ...spark); s = `<svg viewBox="0 0 100 24" aria-hidden="true"><polyline fill="none" stroke="var(--blue)" stroke-width="1.5" points="${spark.map((v, i) => `${i / (spark.length - 1) * 100},${22 - v / m * 20}`).join(' ')}"/></svg>`; }
+  return `<div class="card"><div class="muted">${label}</div><div class="big">${fmt(c)}</div>${delta}${s}</div>`;
+}
+
+function insights(r) {
+  const out = [], c = r.cur, overall = rate(c.winSessions, c.sessions);
+  if (!c.sessions) return [['No visits recorded yet', 'Check that the tracking tag is on the site. New data can take up to 48 hours to appear.']];
+  if (c.sessions < 100) out.push(['Small sample', `Only ${num(c.sessions)} visits in this period, so treat percentages as hints.`]);
+  if (!c.wins) out.push(['No wins yet', 'Make sure visitors can sign up, watch or contact you from the first screen.']);
+  const weak = r.landing.filter(l => l.sessions >= 20 && l.engRate < c.engagementRate - .1)[0];
+  if (weak) out.push([`Fix the landing page ${weak.name}`, `Only ${pct(weak.engRate)} of visits engage, against ${pct(c.engagementRate)} site-wide. Sharpen the headline and first screen.`]);
+  const m = r.devices.filter(d => d.name === 'mobile')[0], d = r.devices.filter(d => d.name === 'desktop')[0];
+  if (m && d && m.sessions >= 30 && rate(m.wins, m.sessions) < rate(d.wins, d.sessions) * .6) out.push(['Mobile is losing people', `Phones convert at ${pct(rate(m.wins, m.sessions))}, desktop at ${pct(rate(d.wins, d.sessions))}. Try your signup and contact steps on a phone.`]);
+  const best = r.channels.filter(x => x.sessions >= 20 && rate(x.wins, x.sessions) > overall * 1.3).sort((a, b) => rate(b.wins, b.sessions) - rate(a.wins, a.sessions))[0];
+  if (best) out.push([`Put more into ${best.name}`, `${pct(rate(best.wins, best.sessions))} of those visits end in a win, against ${pct(overall)} overall.`]);
+  const dud = r.channels.filter(x => x.sessions >= 30 && !x.wins)[0];
+  if (dud) out.push([`${dud.name} brings visits but no wins`, 'Check where those links land and what they promise.']);
+  if (r.health != null && r.health < 80) out.push([`Site health is ${r.health}/100`, 'Open Website health for broken links, speed and errors.']);
+  if (!r.campaigns.length) out.push(['Tag your links', 'Use the link builder below for every post and email, so you can compare them.']);
+  return out.slice(0, 4);
+}
+
+function heat(rows) {
+  const m = {}; let max = 1;
+  rows.forEach(r => { m[r.d + '-' + r.h] = r.sessions; max = Math.max(max, r.sessions); });
+  let h = '<div class="heat"><span></span>' + Array.from({length:24}, (_, i) => `<span>${i % 6 ? '' : i}</span>`).join('');
+  ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].forEach((n, d) => {
+    h += `<span>${n}</span>` + Array.from({length:24}, (_, i) => { const v = m[d + '-' + i] || 0; return `<i title="${n} ${i}:00: ${v} visits" style="background:rgba(var(--rgb),${v ? .15 + .85 * v / max : .06})"></i>`; }).join('');
+  });
+  return h + '</div><div class="muted">Darker means more visits. Pacific time.</div>';
+}
+
+const table = (head, rows) => rows.length ? `<details><summary class="muted">Show table</summary><table><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr>${rows.map(r => `<tr>${r.map(v => `<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</table></details>` : '';
+const winTable = items => table(['Name','Visits','Wins','Win rate'], items.map(i => [i.name, i.sessions, i.wins, pct(rate(i.wins, i.sessions))]));
+
+function render(r) {
+  const c = r.cur, p = r.prev, site = SITES.filter(s => s.slug === slug)[0];
+  const f = r.funnel, steps = [['Visits', f.visits], ['Engaged', f.engaged], ['Showed interest', f.intent], ['Win', f.wins]].map(([name, v]) => ({name, v}));
+  $('app').innerHTML =
+    (demoMode ? '<div class="banner"><b>Sample data.</b> These numbers are made up to show the layout. They are not your traffic.</div>' : '') +
+    '<div class="kpis">' +
+      kpi('Visitors', c.users, p.users, num, r.daily.map(d => d.users)) +
+      kpi('Wins', c.wins, p.wins, num, r.daily.map(d => d.wins)) +
+      kpi('Win rate (per visit)', rate(c.winSessions, c.sessions), rate(p.winSessions, p.sessions), pct) +
+      kpi('Visits', c.sessions, p.sessions, num) +
+      kpi('Engagement rate', c.engagementRate, p.engagementRate, pct) +
+      kpi('Time engaged per visitor', c.avgTime, p.avgTime, dur) +
+      kpi('Page views', c.views, p.views, num) +
+      kpi('New visitors', c.newUsers, p.newUsers, num) +
+    '</div>' +
+    '<h2>Do this next</h2><div class="grid">' + insights(r).map(([t, b]) => `<div class="card todo"><b>${esc(t)}</b>${esc(b)}</div>`).join('') + '</div>' +
+    '<h2>Trend and results</h2><div class="grid">' +
+      card('Visitors per day', line(r.daily, r.prevDaily, 'users', 'Visitors')) +
+      card('Wins per day', line(r.daily, r.prevDaily, 'wins', 'Wins')) +
+      card('From visit to win', bars(steps, s => s.v, s => `${num(s.v)} · ${pct(rate(s.v, f.visits))}`)) +
+      card('Wins by type', bars(r.winTypes.map(w => ({name: LABEL[w.name], v: w.count})), i => i.v, i => num(i.v))) +
+    '</div><h2>Where to promote</h2><div class="grid">' +
+      card('Channels', winBars(r.channels) + winTable(r.channels)) +
+      card('Sources', winBars(r.sources) + winTable(r.sources)) +
+      card('Campaigns (tagged links)', winBars(r.campaigns) + winTable(r.campaigns)) +
+      card('Tagged link builder', `<div class="noprint"><select id="ch" aria-label="Where you will post"><option value="instagram/social">Instagram</option><option value="tiktok/social">TikTok</option><option value="facebook/social">Facebook</option><option value="youtube/video">YouTube</option><option value="vimeo/video">Vimeo</option><option value="newsletter/email">Email newsletter</option></select><input id="camp" aria-label="Campaign name" placeholder="Campaign name, e.g. trailer-launch"><input id="link" aria-label="Tagged link" readonly><button id="copy">Copy link</button></div>`) +
+    '</div><h2>What content to make</h2><div class="grid">' +
+      card('Most viewed pages', bars(r.pages, i => i.views, i => `${num(i.views)} views`) + table(['Page','Views','Avg time','Read to end','Video plays'], r.pages.map(i => [i.name, i.views, dur(i.avgTime), pct(i.readRate), i.plays]))) +
+      card('Time spent per page', bars(r.pages, i => i.avgTime, i => dur(i.avgTime))) +
+      card('Read to the end (90% scroll)', bars(r.pages, i => i.readRate, i => pct(i.readRate))) +
+      card('Video plays by page', bars(r.pages.filter(i => i.plays), i => i.plays, i => num(i.plays))) +
+      card('When people visit', heat(r.heat)) +
+    '</div><h2>What to fix</h2><div class="grid">' +
+      card('Landing pages (first page seen)', winBars(r.landing) + table(['Page','Visits','Engaged','Wins'], r.landing.map(i => [i.name, i.sessions, pct(i.engRate), i.wins]))) +
+      card('Devices', winBars(r.devices) + winTable(r.devices)) +
+      card('Website health', r.health == null ? '<p class="muted">Not available.</p>' : `<div class="big">${r.health}/100</div><a href="https://sylviaproduces.github.io/website-monitor/site.html?s=${slug}">Open the full health report</a>`) +
+    '</div><h2>Audience</h2><div class="grid">' +
+      card('Countries', winBars(r.countries)) + card('Cities', winBars(r.cities)) + card('New vs returning', winBars(r.visitorTypes)) +
+    `</div><p class="muted">Last ${days} days ending yesterday, updated ${new Date(r.updated).toLocaleString()}. Source: Google Analytics. Ad blockers hide some visitors.</p>`;
+
+  const build = () => {
+    const [src, med] = $('ch').value.split('/'), name = $('camp').value.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-');
+    $('link').value = `https://${site.host}/?utm_source=${src}&utm_medium=${med}&utm_campaign=${name || 'post'}`;
+  };
+  $('ch').onchange = build; $('camp').oninput = build; build();
+  $('copy').onclick = () => { $('link').select(); document.execCommand('copy'); $('copy').textContent = 'Copied'; };
+}
+
+function demo() {
+  let seed = slug.length * 97 + days;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const series = off => Array.from({length:days}, (_, i) => {
+    const d = new Date(Date.now() - (days - i + off) * 864e5);
+    const users = Math.round(25 + rnd() * 35 + (off ? 0 : i * 20 / days));
+    return {date: d.toISOString().slice(0, 10).replace(/-/g, ''), users, wins: Math.round(users * rnd() * .1)};
+  });
+  const daily = series(0), prevDaily = series(days);
+  const tot = a => {
+    const users = a.reduce((s, d) => s + d.users, 0), wins = a.reduce((s, d) => s + d.wins, 0);
+    return {users, newUsers: Math.round(users * .72), sessions: Math.round(users * 1.3), engagementRate: .5 + rnd() * .15, avgTime: 40 + rnd() * 40, views: Math.round(users * 2.2), wins, winSessions: Math.round(wins * .9)};
+  };
+  const cur = tot(daily), prev = tot(prevDaily), S = cur.sessions;
+  const split = list => list.map(([name, share, conv]) => ({name, sessions: Math.round(S * share), wins: Math.round(S * share * conv), engRate: .3 + conv * 6}));
+  const pages = ['/', '/projects', '/services', '/about'].map((name, i) => ({name, views: Math.round(cur.views * [.5, .27, .14, .09][i]), avgTime: 25 + rnd() * 70, readRate: .2 + rnd() * .6, plays: Math.round(rnd() * 60)}));
+  const heatRows = []; for (let d = 0; d < 7; d++) for (let h = 0; h < 24; h++) heatRows.push({d, h, sessions: Math.round(rnd() * (h > 8 && h < 23 ? 14 : 3))});
+  return {cur, prev, daily, prevDaily, pages, heat: heatRows, health: 74, updated: new Date().toISOString(),
+    funnel: {visits: S, engaged: Math.round(S * cur.engagementRate), intent: Math.round(S * .21), wins: cur.winSessions},
+    winTypes: [['sign_up', .5], ['watch_click', .3], ['generate_lead', .2]].map(([name, s]) => ({name, count: Math.round(cur.wins * s)})),
+    channels: split([['Organic Social', .38, .03], ['Direct', .27, .04], ['Organic Search', .18, .05], ['Email', .11, .12], ['Referral', .06, .02]]),
+    sources: split([['instagram / social', .24, .035], ['(direct) / (none)', .27, .04], ['google / organic', .17, .05], ['newsletter / email', .11, .12], ['youtube.com / referral', .09, .045]]),
+    campaigns: split([['trailer-launch', .2, .06], ['december-newsletter', .1, .11]]),
+    landing: split([['/', .62, .05], ['/projects', .21, .06], ['/services', .11, .01]]),
+    devices: split([['mobile', .66, .025], ['desktop', .3, .09], ['tablet', .04, .04]]),
+    countries: split([['United States', .71, .05], ['Canada', .09, .04], ['United Kingdom', .07, .03]]),
+    cities: split([['Los Angeles', .22, .06], ['Las Vegas', .16, .07], ['New York', .09, .04]]),
+    visitorTypes: split([['new', .72, .03], ['returning', .28, .1]])};
+}
+
+function load() {
+  const me = ++seq, site = SITES.filter(s => s.slug === slug)[0];
+  $('title').textContent = site.name + ' analytics';
+  $('controls').innerHTML = SITES.map(s => `<button data-s="${s.slug}" aria-pressed="${s.slug === slug}">${s.name}</button>`).join('') +
+    '<span class="sp"></span>' + [7, 28, 90].map(d => `<button data-d="${d}" aria-pressed="${d === days}">${d} days</button>`).join('') + '<button data-print>Print / PDF</button>';
+  if (demoMode) return render(demo());
+  $('app').innerHTML = '<p class="muted">Loading analytics…</p>';
+  google.script.run
+    .withSuccessHandler(r => { if (me === seq) render(r); })
+    .withFailureHandler(e => { if (me === seq) $('app').innerHTML = `<div class="banner"><b>Couldn't load analytics.</b> ${esc(e.message)}</div>`; })
+    .getReport(slug, days);
+}
+$('controls').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.print !== undefined) return window.print();
+  if (b.dataset.s) slug = b.dataset.s;
+  if (b.dataset.d) days = Number(b.dataset.d);
+  load();
+};
+load();
+</script>
+</body>
+</html>

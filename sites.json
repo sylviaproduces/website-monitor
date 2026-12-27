@@ -1,5 +1,6 @@
 {
   "title": "Website Health",
+  "analyticsUrl": "",
   "defaults": {
     "maxPages": 300,
     "lighthousePages": 6,

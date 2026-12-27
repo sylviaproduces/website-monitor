@@ -16,7 +16,7 @@ const readJson = async (p, fallback = null) => { try { return JSON.parse(await r
 const median = (a) => { const v = a.filter((x) => typeof x === 'number').sort((x, y) => x - y); return v.length ? v[Math.floor((v.length - 1) / 2)] : null; };
 
 await mkdir(`${args.data}/sites`, { recursive: true });
-const index = { title: cfg.title, generatedAt: new Date().toISOString(), historyDays: HISTORY_DAYS, sites: [] };
+const index = { title: cfg.title, analyticsUrl: cfg.analyticsUrl, generatedAt: new Date().toISOString(), historyDays: HISTORY_DAYS, sites: [] };
 const alerts = { generatedAt: index.generatedAt, sites: [] };
 
 for (const site of cfg.sites) {

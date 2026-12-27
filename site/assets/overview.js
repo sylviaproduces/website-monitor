@@ -41,7 +41,7 @@ function render(index) {
     h('div', {}, h('h1', {}, 'All sites'), h('div', { class: 'muted small' }, `${sites.length} sites · ${totalPages.toLocaleString()} pages crawled · ${totalBroken} broken links · average health ${avg}`)),
   ));
 
-  parts.push(h('div', { class: 'grid sites' }, sites.map(siteCard)));
+  parts.push(h('div', { class: 'grid sites' }, sites.map((s) => siteCard(s, index.analyticsUrl))));
 
   // Portfolio trend: health per site
   if (sites.some((s) => s.trend.length > 1)) {
@@ -56,7 +56,7 @@ function render(index) {
   app.replaceChildren(...parts);
 }
 
-function siteCard(s) {
+function siteCard(s, analyticsUrl) {
   const sum = s.summary;
   const st = scoreStatus(sum.health);
   const c = sum.counts || {};
@@ -84,6 +84,8 @@ function siteCard(s) {
       count(c.a11yRules, 'A11y issues', c.a11ySerious > 0)),
     h('footer', {},
       h('div', { class: 'row' }, sparkline(s.trend.map((t) => t.health)), h('span', { class: 'tiny muted' }, `${s.pagesCrawled} pages · ${ago(s.checkedAt)}`)),
-      h('a', { href: `site.html?s=${s.slug}`, class: 'small' }, 'Full report →'))
+      h('div', { class: 'row' },
+        analyticsUrl ? h('a', { href: `${analyticsUrl}?s=${s.slug}`, class: 'small', target: '_blank', rel: 'noopener noreferrer' }, 'Analytics ↗') : null,
+        h('a', { href: `site.html?s=${s.slug}`, class: 'small' }, 'Full report →')))
   );
 }

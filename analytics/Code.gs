@@ -1,11 +1,12 @@
 /** Private analytics dashboard for Sylvia's sites. Deploy as a web app: access "Only myself". */
 const SITES = [
   { slug: 'bloom-visuals', name: 'Bloom Visuals', host: 'bloomvisuals.tv' },
+  { slug: 'bloom-shop', name: 'Bloom Shop', host: 'shop.bloomvisuals.tv', store: true },
   { slug: 'watch-the-score', name: 'Watch The Score', host: 'watchthescoremovie.com' },
   { slug: 'sylvia-produces', name: 'Sylvia Produces', host: 'sylviaproduces.github.io' }
 ];
 const ALIASES = { 'bloom-visually': 'bloom-visuals' }; // bloomvisually.com redirects to bloomvisuals.tv
-const WINS = ['sign_up', 'watch_click', 'generate_lead'];
+const WINS = ['sign_up', 'watch_click', 'generate_lead', 'purchase'];
 const MONITOR = 'https://sylviaproduces.github.io/website-monitor/';
 
 function doGet(e) {
@@ -109,6 +110,20 @@ function getReport(slug, days) {
     return out;
   };
 
+  // Sales figures, for online stores only.
+  const storeReport = () => {
+    const sales = range => q([], ['purchaseRevenue', 'ecommercePurchases'], { range: range })[0] || [0, 0];
+    const now = sales(cur), before = sales(prev);
+    const reached = name => (q([], ['sessions'], { events: [name] })[0] || [0])[0];
+    return {
+      revenue: now[0], orders: now[1], prevRevenue: before[0], prevOrders: before[1],
+      steps: [['Viewed a product', 'view_item'], ['Added to cart', 'add_to_cart'], ['Started checkout', 'begin_checkout'], ['Bought', 'purchase']]
+        .map(s => ({ name: s[0], v: reached(s[1]) })),
+      products: q(['itemName'], ['itemsViewed', 'itemsAddedToCart', 'itemsPurchased', 'itemRevenue'], { limit: 10 })
+        .map(r => ({ name: r[0], views: r[1], carts: r[2], sold: r[3], revenue: r[4] }))
+    };
+  };
+
   const byEvent = {};
   q(['eventName'], ['eventCount']).forEach(r => { byEvent[r[0]] = r[1]; });
   const scrolls = {}, plays = {};
@@ -124,10 +139,10 @@ function getReport(slug, days) {
     funnel: {
       visits: totalNow.sessions,
       engaged: (q([], ['engagedSessions'])[0] || [0])[0],
-      intent: (q([], ['sessions'], { events: ['video_play', 'video_start', 'social_click'].concat(WINS) })[0] || [0])[0],
+      intent: (q([], ['sessions'], { events: ['video_play', 'video_start', 'social_click', 'add_to_cart'].concat(WINS) })[0] || [0])[0],
       wins: totalNow.winSessions
     },
-    winTypes: WINS.map(n => ({ name: n, count: byEvent[n] || 0 })),
+    winTypes: WINS.filter(n => n !== 'purchase' || site.store).map(n => ({ name: n, count: byEvent[n] || 0 })),
     channels: withWins('sessionDefaultChannelGroup'),
     sources: withWins('sessionSourceMedium'),
     campaigns: withWins('sessionCampaignName').filter(c => !/^\(/.test(c.name)),
@@ -139,6 +154,7 @@ function getReport(slug, days) {
     pages: q(['pagePath'], ['screenPageViews', 'userEngagementDuration', 'activeUsers'], { limit: 10 }).map(r =>
       ({ name: r[0], views: r[1], avgTime: r[3] ? r[2] / r[3] : 0, readRate: r[1] ? Math.min(1, (scrolls[r[0]] || 0) / r[1]) : 0, plays: plays[r[0]] || 0 })),
     heat: q(['dayOfWeek', 'hour'], ['sessions']).map(r => ({ d: Number(r[0]), h: Number(r[1]), sessions: r[2] })),
+    store: site.store ? storeReport() : null,
     health: siteHealth(slug),
     updated: new Date().toISOString()
   };

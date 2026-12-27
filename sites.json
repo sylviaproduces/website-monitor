@@ -17,6 +17,11 @@
       "url": "https://bloomvisually.com/"
     },
     {
+      "name": "Bloom Shop",
+      "url": "https://shop.bloomvisuals.tv/",
+      "exclude": ["/cart", "/checkout", "/account", "/search", "sort_by=", "filter."]
+    },
+    {
       "name": "Watch The Score",
       "url": "https://watchthescoremovie.com/"
     },

@@ -44,6 +44,7 @@ const BOOT = typeof google !== 'undefined' && google.script ? <?!= boot ?> : nul
 const demoMode = !BOOT;
 const SITES = BOOT ? BOOT.sites : [
   {slug:'bloom-visuals',name:'Bloom Visuals',host:'bloomvisuals.tv'},
+  {slug:'bloom-shop',name:'Bloom Shop',host:'shop.bloomvisuals.tv',store:true},
   {slug:'watch-the-score',name:'Watch The Score',host:'watchthescoremovie.com'},
   {slug:'sylvia-produces',name:'Sylvia Produces',host:'sylviaproduces.github.io'}];
 let slug = BOOT ? BOOT.slug : SITES[0].slug, days = 28, seq = 0;
@@ -53,7 +54,8 @@ const num = n => Math.round(n).toLocaleString();
 const pct = n => (n * 100).toFixed(n < .1 ? 1 : 0) + '%';
 const dur = s => s < 60 ? Math.round(s) + 's' : Math.floor(s / 60) + 'm ' + Math.round(s % 60) + 's';
 const rate = (w, s) => s ? w / s : 0;
-const LABEL = {sign_up:'Email signups',watch_click:'Watch or buy clicks',generate_lead:'Inquiries'};
+const LABEL = {sign_up:'Email signups',watch_click:'Watch or buy clicks',generate_lead:'Inquiries',purchase:'Purchases'};
+const money = n => '$' + n.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
 const card = (title, body, cls='') => `<div class="card ${cls}"><h3>${title}</h3>${body}</div>`;
 const none = '<p class="muted">No data for this period yet.</p>';
 
@@ -101,6 +103,10 @@ function insights(r) {
   if (dud) out.push([`${dud.name} brings visits but no wins`, 'Check where those links land and what they promise.']);
   if (r.health != null && r.health < 80) out.push([`Site health is ${r.health}/100`, 'Open Website health for broken links, speed and errors.']);
   if (!r.campaigns.length) out.push(['Tag your links', 'Use the link builder below for every post and email, so you can compare them.']);
+  if (r.store) {
+    const [, cart, , bought] = r.store.steps.map(s => s.v);
+    if (cart >= 10 && bought < cart * .3) out.unshift(['Carts are being abandoned', `${num(cart)} visits added to cart and ${num(bought)} bought. Check shipping cost and sold-out sizes.`]);
+  }
   return out.slice(0, 4);
 }
 
@@ -132,6 +138,14 @@ function render(r) {
       kpi('Page views', c.views, p.views, num) +
       kpi('New visitors', c.newUsers, p.newUsers, num) +
     '</div>' +
+    (r.store ? '<h2>Store sales</h2><div class="kpis">' +
+      kpi('Revenue', r.store.revenue, r.store.prevRevenue, money) +
+      kpi('Orders', r.store.orders, r.store.prevOrders, num) +
+      kpi('Average order', rate(r.store.revenue, r.store.orders), rate(r.store.prevRevenue, r.store.prevOrders), money) +
+    '</div><div class="grid" style="margin-top:12px">' +
+      card('From product view to sale (visits)', bars(r.store.steps, s => s.v, s => num(s.v))) +
+      card('Top products by views', bars(r.store.products, i => i.views, i => `${num(i.views)} views`) + table(['Product','Views','Added to cart','Sold','Revenue'], r.store.products.map(i => [i.name, i.views, i.carts, i.sold, money(i.revenue)]))) +
+    '</div>' : '') +
     '<h2>Do this next</h2><div class="grid">' + insights(r).map(([t, b]) => `<div class="card todo"><b>${esc(t)}</b>${esc(b)}</div>`).join('') + '</div>' +
     '<h2>Trend and results</h2><div class="grid">' +
       card('Visitors per day', line(r.daily, r.prevDaily, 'users', 'Visitors')) +
@@ -182,7 +196,10 @@ function demo() {
   const split = list => list.map(([name, share, conv]) => ({name, sessions: Math.round(S * share), wins: Math.round(S * share * conv), engRate: .3 + conv * 6}));
   const pages = ['/', '/projects', '/services', '/about'].map((name, i) => ({name, views: Math.round(cur.views * [.5, .27, .14, .09][i]), avgTime: 25 + rnd() * 70, readRate: .2 + rnd() * .6, plays: Math.round(rnd() * 60)}));
   const heatRows = []; for (let d = 0; d < 7; d++) for (let h = 0; h < 24; h++) heatRows.push({d, h, sessions: Math.round(rnd() * (h > 8 && h < 23 ? 14 : 3))});
-  return {cur, prev, daily, prevDaily, pages, heat: heatRows, health: 74, updated: new Date().toISOString(),
+  const store = SITES.filter(s => s.slug === slug)[0].store ? {revenue: 640, prevRevenue: 510, orders: 19, prevOrders: 15,
+    steps: [['Viewed a product', 310], ['Added to cart', 74], ['Started checkout', 33], ['Bought', 19]].map(([name, v]) => ({name, v})),
+    products: [['Official Movie Poster', 180, 31, 9, 112], ['Trucker Hat (red)', 122, 24, 7, 175], ['Revenge Thriller Tee', 96, 19, 5, 165]].map(([name, views, carts, sold, revenue]) => ({name, views, carts, sold, revenue}))} : null;
+  return {store, cur, prev, daily, prevDaily, pages, heat: heatRows, health: 74, updated: new Date().toISOString(),
     funnel: {visits: S, engaged: Math.round(S * cur.engagementRate), intent: Math.round(S * .21), wins: cur.winSessions},
     winTypes: [['sign_up', .5], ['watch_click', .3], ['generate_lead', .2]].map(([name, s]) => ({name, count: Math.round(cur.wins * s)})),
     channels: split([['Organic Social', .38, .03], ['Direct', .27, .04], ['Organic Search', .18, .05], ['Email', .11, .12], ['Referral', .06, .02]]),

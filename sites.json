@@ -1,6 +1,6 @@
 {
   "title": "Website Health",
-  "analyticsUrl": "",
+  "analyticsUrl": "https://script.google.com/a/macros/bloomvisually.com/s/AKfycbyzXcz-yYEJ5WLnU5YUg0uCyt3fsMHeF7sjeAP3Z5OxVAdEjQIix4jU85NCbmPhOnJH/exec",
   "defaults": {
     "maxPages": 300,
     "lighthousePages": 6,

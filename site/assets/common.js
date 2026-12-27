@@ -1,5 +1,7 @@
 // Shared helpers. All crawled content (titles, URLs, error text) is untrusted: it only ever
 // reaches the DOM through textContent / setAttribute via h(), never innerHTML.
+import { noTrack } from './notrack.js';
+
 export function h(tag, attrs = {}, ...kids) {
   const svg = ['svg', 'path', 'circle', 'line', 'text', 'g', 'rect', 'polyline'].includes(tag);
   const el = svg ? document.createElementNS('http://www.w3.org/2000/svg', tag) : document.createElement(tag);
@@ -21,7 +23,7 @@ export function safeHref(v) {
   if (/^(https?:|\.\/|\/|#|[\w-]+\.html)/i.test(s) && !/^javascript:/i.test(s)) return s;
   return '#';
 }
-export const ext = (url, text) => h('a', { href: url, target: '_blank', rel: 'noopener noreferrer' }, text ?? url);
+export const ext = (url, text) => h('a', { href: noTrack(url), target: '_blank', rel: 'noopener noreferrer' }, text ?? url);
 
 export async function loadJSON(path) {
   const res = await fetch(path, { cache: 'no-cache' });

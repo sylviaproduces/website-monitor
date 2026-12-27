@@ -1,3 +1,4 @@
+import { noTrack } from './notrack.js';
 import { h, loadJSON, ring, sparkline, scoreStatus, statusTag, CATS, ago, fmtDate, LOGO, lineChart, legend } from './common.js';
 
 const app = document.getElementById('app');
@@ -66,7 +67,7 @@ function siteCard(s, analyticsUrl) {
     h('div', { class: 'spread' },
       h('div', { style: 'min-width:0' },
         h('a', { class: 'name', href: `site.html?s=${s.slug}` }, s.name),
-        h('a', { class: 'url', href: s.url, target: '_blank', rel: 'noopener noreferrer' }, s.url.replace(/^https?:\/\//, '').replace(/\/$/, ''))),
+        h('a', { class: 'url', href: noTrack(s.url), target: '_blank', rel: 'noopener noreferrer' }, s.url.replace(/^https?:\/\//, '').replace(/\/$/, ''))),
       h('div', { style: 'text-align:right' },
         h('div', { class: 'health' }, h('span', { class: 'num' }, sum.health), h('span', { class: 'of' }, '/100')),
         statusTag(st.cls, `Health: ${st.label}`))),

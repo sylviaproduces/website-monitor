@@ -1,11 +1,11 @@
 /* One Google Analytics 4 tag for all sites. Add to each page:
  * <script async src="https://sylviaproduces.github.io/website-monitor/assets/track.js"></script> */
 (() => {
-  // Paste the IDs that setup() prints (see analytics/README.md). They are public by design.
+  // Google Analytics measurement IDs. They are public by design.
   const IDS = {
-    'bloomvisuals.tv': '',
-    'watchthescoremovie.com': '',
-    'sylviaproduces.github.io': ''
+    'bloomvisuals.tv': 'G-F9CH5N5S2J',
+    'watchthescoremovie.com': 'G-DKYT8E7T4W',
+    'sylviaproduces.github.io': 'G-XNXNLBKQ5C'
   };
   const host = location.hostname.replace(/^www\./, '');
   const id = IDS[host];

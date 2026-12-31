@@ -37,11 +37,10 @@
   const SOCIAL = /(^|\.)(instagram\.com|tiktok\.com|facebook\.com|youtube\.com|youtu\.be|vimeo\.com|linkedin\.com|imdb\.com)$/;
 
   document.addEventListener('click', (e) => {
-    const el = e.target.closest?.('a[href], #play-trigger, #notification-trigger, [data-ga]');
+    const el = e.target.closest?.('a[href], #play-trigger, [data-ga]');
     if (!el) return;
     if (el.id === 'play-trigger') reached.clear();
     if (el.id === 'play-trigger' || el.dataset.ga === 'video') return gtag('event', 'video_play');
-    if (el.id === 'notification-trigger') return gtag('event', 'signup_open');
     if (el.dataset.ga === 'watch') return gtag('event', 'watch_click');
     if (el.dataset.ga === 'inquiry') return gtag('event', 'generate_lead');
     if (!el.href) return;
@@ -80,6 +79,14 @@
     const form = document.getElementById('subscription-form');
     const note = document.getElementById('subscription-feedback');
     if (!form || !note) return;
+    // The form can open from the button, the end of the trailer or a /#join link, so watch the pop-up itself.
+    const modal = document.getElementById('subscription-modal');
+    if (modal) {
+      let open = false;
+      const check = () => { if (!modal.hidden && !open) gtag('event', 'signup_open'); open = !modal.hidden; };
+      new MutationObserver(check).observe(modal, { attributes: true, attributeFilter: ['hidden'] });
+      check();
+    }
     let done = false;
     new MutationObserver(() => {
       const now = form.classList.contains('is-submitted');

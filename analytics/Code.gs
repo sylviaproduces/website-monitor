@@ -61,7 +61,7 @@ function getReport(slug, days) {
   const property = PropertiesService.getScriptProperties().getProperty(slug);
   if (!property) throw new Error('Run setup() in the Apps Script editor first.');
   const cache = CacheService.getUserCache();
-  const key = 'v2:' + slug + ':' + days;
+  const key = 'v3:' + slug + ':' + days;
   const siteWins = site.wins || WINS;
   const hit = cache.get(key);
   if (hit) return JSON.parse(hit);
@@ -195,6 +195,11 @@ function getReport(slug, days) {
     pages: q(['pagePath'], ['screenPageViews', 'userEngagementDuration', 'activeUsers'], { limit: 10 }).map(r =>
       ({ name: r[0], views: r[1], avgTime: r[3] ? r[2] / r[3] : 0, readRate: r[1] ? Math.min(1, (scrolls[r[0]] || 0) / r[1]) : 0, plays: plays[r[0]] || 0 })),
     heat: q(['dayOfWeek', 'hour'], ['sessions']).map(r => ({ d: Number(r[0]), h: Number(r[1]), sessions: r[2] })),
+    // Addresses that don't exist: any page whose title says it wasn't found, with where the visitor came from.
+    missing: q(['pagePath', 'pageReferrer'], ['screenPageViews'], {
+      limit: 20,
+      filter: { filter: { fieldName: 'pageTitle', stringFilter: { matchType: 'PARTIAL_REGEXP', value: 'not found|404', caseSensitive: false } } }
+    }).map(r => ({ name: r[0], from: r[1], views: r[2] })),
     store: site.store ? storeReport() : null,
     movie: site.movie ? movieReport() : null,
     health: siteHealth(slug),

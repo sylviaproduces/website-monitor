@@ -117,7 +117,7 @@ function insights(r) {
     if (sent >= 20 && done < sent * .8) top.push(['Submits are not finishing', `${pct(rate(done, sent))} of submits succeed.`]);
     if (visits >= 30 && played < visits * .3) top.push(['Most visitors skip the trailer', `${pct(rate(played, visits))} press play. Test another poster frame or a clearer play button.`]);
     if (played >= 20 && half < played * .5) top.push(['The trailer loses people early', `${pct(rate(half, played))} reach halfway. Put the strongest moment in the first seconds.`]);
-    if (played >= 20 && finished >= played * .3 && done < finished * .3) top.push(['Ask for the email when the trailer ends', `${num(finished)} visits finished the trailer. That is your warmest moment to offer first access.`]);
+    if (finished >= 20 && done < finished * .2) top.push(['Trailer finishers are not signing up', `${num(finished)} visits finished the trailer. Try a stronger reward in the form that opens at the end.`]);
     out.unshift(...top);
   }
   return out.slice(0, 4);
@@ -192,6 +192,8 @@ function render(r) {
     '</div><h2>What to fix</h2><div class="grid">' +
       card('Landing pages (first page seen)', winBars(r.landing) + table(['Page','Visits','Engaged','Wins'], r.landing.map(i => [i.name, i.sessions, pct(i.engRate), i.wins]))) +
       card('Devices', winBars(r.devices) + winTable(r.devices)) +
+      card('Missing pages people tried (404)', (r.missing.length ? bars(r.missing, i => i.views, i => `${num(i.views)} views`) : '<p class="muted">None in this period.</p>') +
+        table(['Address tried','Came from','Views'], r.missing.map(i => [i.name, i.from || '(typed or unknown)', i.views]))) +
       card('Website health', r.health == null ? '<p class="muted">Not available.</p>' : `<div class="big">${r.health}/100</div><a href="https://sylviaproduces.github.io/website-monitor/site.html?s=${slug}">Open the full health report</a>`) +
     '</div><h2>Audience</h2><div class="grid">' +
       card('Countries', winBars(r.countries)) + card('Cities', winBars(r.cities)) + card('New vs returning', winBars(r.visitorTypes)) +
@@ -233,7 +235,8 @@ function demo() {
     trailer: steps([['Pressed play', Math.round(S * .38)], ['Watched 25%', Math.round(S * .29)], ['Watched 50%', Math.round(S * .21)], ['Watched 75%', Math.round(S * .16)], ['Finished', Math.round(S * .13)]]),
     clicks: steps([['Play trailer', Math.round(S * .44)], ['Get first access', Math.round(S * .16)], ['Shop merch', Math.round(S * .07)], ['Instagram', Math.round(S * .05)], ['IMDb', Math.round(S * .03)]]),
     shop: {revenue: 75, steps: steps([['Clicked Shop merch', Math.round(S * .06)], ['Arrived in the store', Math.round(S * .055)], ['Added to cart', 6], ['Bought', 2]])}} : null;
-  return {movie: film, store, cur, prev, daily, prevDaily, pages, heat: heatRows, health: 74, updated: new Date().toISOString(),
+  const missing = [{name: '/trailer', from: 'https://instagram.com/', views: 14}, {name: '/screenings', from: '', views: 5}];
+  return {missing, movie: film, store, cur, prev, daily, prevDaily, pages, heat: heatRows, health: 74, updated: new Date().toISOString(),
     funnel: {visits: S, engaged: Math.round(S * cur.engagementRate), intent: Math.round(S * .21), wins: cur.winSessions},
     winTypes: [['sign_up', .5], ['watch_click', .3], ['generate_lead', .2]].map(([name, s]) => ({name, count: Math.round(cur.wins * s)})),
     channels: split([['Organic Social', .38, .03], ['Direct', .27, .04], ['Organic Search', .18, .05], ['Email', .11, .12], ['Referral', .06, .02]]),

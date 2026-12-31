@@ -22,6 +22,6 @@ If visitors from the EU or UK matter to you, add a cookie consent banner and a p
 ## Watch The Score goals
 
 The dashboard counts three goals for the movie site: email signups (only when the form shows success), trailer plays
-and store click-throughs. It also shows the signup funnel, trailer watch depth and, for shoppers who came from the
+and store click-throughs. Every site also lists addresses that showed a "not found" page. It also shows the signup funnel, trailer watch depth and, for shoppers who came from the
 movie site, carts and sales in Bloom Shop. `track.js` reads these from the page's element IDs (`play-trigger`,
 `notification-trigger`, `subscription-form`, `subscription-feedback`), so keep those names if the page is redesigned.

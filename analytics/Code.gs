@@ -2,7 +2,7 @@
 const SITES = [
   { slug: 'bloom-visuals', name: 'Bloom Visuals', host: 'bloomvisuals.tv' },
   { slug: 'bloom-shop', name: 'Bloom Shop', host: 'shop.bloomvisuals.tv', store: true },
-  { slug: 'watch-the-score', name: 'Watch The Score', host: 'watchthescoremovie.com' },
+  { slug: 'watch-the-score', name: 'Watch The Score', host: 'watchthescoremovie.com', movie: true, wins: ['sign_up'] },
   { slug: 'sylvia-produces', name: 'Sylvia Produces', host: 'sylviaproduces.github.io' }
 ];
 const ALIASES = { 'bloom-visually': 'bloom-visuals' }; // bloomvisually.com redirects to bloomvisuals.tv
@@ -61,7 +61,8 @@ function getReport(slug, days) {
   const property = PropertiesService.getScriptProperties().getProperty(slug);
   if (!property) throw new Error('Run setup() in the Apps Script editor first.');
   const cache = CacheService.getUserCache();
-  const key = slug + ':' + days;
+  const key = 'v2:' + slug + ':' + days;
+  const siteWins = site.wins || WINS;
   const hit = cache.get(key);
   if (hit) return JSON.parse(hit);
 
@@ -78,30 +79,31 @@ function getReport(slug, days) {
       metrics: mets.map(name => ({ name: name })),
       limit: opt.limit || 500
     };
+    if (opt.filter) req.dimensionFilter = opt.filter;
     if (opt.events) req.dimensionFilter = inList(opt.events);
     if (dims.length && dims[0] !== 'date') req.orderBys = [{ metric: { metricName: mets[0] }, desc: true }];
-    return (AnalyticsData.Properties.runReport(req, property).rows || []).map(r =>
+    return (AnalyticsData.Properties.runReport(req, opt.property || property).rows || []).map(r =>
       (r.dimensionValues || []).map(v => v.value).concat(r.metricValues.map(v => Number(v.value))));
   };
 
   const totals = range => {
     const m = q([], ['activeUsers', 'newUsers', 'sessions', 'engagementRate', 'userEngagementDuration', 'screenPageViews'], { range: range })[0] || [0, 0, 0, 0, 0, 0];
-    const wins = (q([], ['eventCount'], { range: range, events: WINS })[0] || [0])[0];
-    const winSessions = (q([], ['sessions'], { range: range, events: WINS })[0] || [0])[0];
+    const wins = (q([], ['eventCount'], { range: range, events: siteWins })[0] || [0])[0];
+    const winSessions = (q([], ['sessions'], { range: range, events: siteWins })[0] || [0])[0];
     return { users: m[0], newUsers: m[1], sessions: m[2], engagementRate: m[3], avgTime: m[0] ? m[4] / m[0] : 0, views: m[5], wins: wins, winSessions: winSessions };
   };
 
   // Sessions per value of a dimension, joined with the sessions that had a win.
   const withWins = (dim, limit) => {
     const won = {};
-    q([dim], ['sessions'], { events: WINS }).forEach(r => { won[r[0]] = r[1]; });
+    q([dim], ['sessions'], { events: siteWins }).forEach(r => { won[r[0]] = r[1]; });
     return q([dim], ['sessions', 'engagementRate'], { limit: limit || 10 }).map(r => ({ name: r[0], sessions: r[1], engRate: r[2], wins: won[r[0]] || 0 }));
   };
 
   const series = (range, offset) => {
     const users = {}, wins = {};
     q(['date'], ['activeUsers'], { range: range }).forEach(r => { users[r[0]] = r[1]; });
-    q(['date'], ['eventCount'], { range: range, events: WINS }).forEach(r => { wins[r[0]] = r[1]; });
+    q(['date'], ['eventCount'], { range: range, events: siteWins }).forEach(r => { wins[r[0]] = r[1]; });
     const out = [];
     for (let i = days + offset; i > offset; i--) {
       const d = Utilities.formatDate(new Date(Date.now() - i * 864e5), 'America/Los_Angeles', 'yyyyMMdd');
@@ -124,6 +126,45 @@ function getReport(slug, days) {
     };
   };
 
+  // The movie site: its three goals, the signup and trailer funnels, and what happens in the store.
+  const movieReport = () => {
+    const events = range => {
+      const out = {};
+      q(['eventName'], ['eventCount', 'sessions'], { range: range }).forEach(r => { out[r[0]] = { count: r[1], visits: r[2] }; });
+      return out;
+    };
+    const now = events(cur), before = events(prev);
+    const get = (set, name, key) => set[name] ? set[name][key] : 0;
+    const step = (name, event) => ({ name: name, v: get(now, event, 'visits') });
+    const goal = (name, event) => ({ name: name, count: get(now, event, 'count'), prev: get(before, event, 'count'), visits: get(now, event, 'visits') });
+    const social = {};
+    q(['linkDomain'], ['eventCount'], { events: ['social_click'] }).forEach(r => { social[r[0]] = r[1]; });
+
+    // Shoppers who arrived in the store from this site (tagged by track.js).
+    let shop = null;
+    const store = PropertiesService.getScriptProperties().getProperty('bloom-shop');
+    if (store) {
+      const from = { filter: { fieldName: 'sessionSource', stringFilter: { value: site.host } } };
+      const seen = {};
+      q(['eventName'], ['sessions'], { property: store, filter: from }).forEach(r => { seen[r[0]] = r[1]; });
+      const sales = q([], ['sessions', 'purchaseRevenue'], { property: store, filter: from })[0] || [0, 0];
+      shop = {
+        revenue: sales[1],
+        steps: [step('Clicked Shop merch', 'store_click'), { name: 'Arrived in the store', v: sales[0] },
+          { name: 'Added to cart', v: seen.add_to_cart || 0 }, { name: 'Bought', v: seen.purchase || 0 }]
+      };
+    }
+    return {
+      goals: [goal('Email signups', 'sign_up'), goal('Trailer plays', 'video_play'), goal('Store click-throughs', 'store_click')],
+      signup: [{ name: 'Visits', v: totalNow.sessions }, step('Opened the form', 'signup_open'), step('Pressed submit', 'signup_submit'), step('Signed up', 'sign_up')],
+      trailer: [step('Pressed play', 'video_play'), step('Watched 25%', 'trailer_25'), step('Watched 50%', 'trailer_50'), step('Watched 75%', 'trailer_75'), step('Finished', 'trailer_complete')],
+      clicks: [['Play trailer', get(now, 'video_play', 'count')], ['Get first access', get(now, 'signup_open', 'count')], ['Shop merch', get(now, 'store_click', 'count')],
+        ['Instagram', social['instagram.com'] || 0], ['IMDb', social['imdb.com'] || 0]].map(c => ({ name: c[0], v: c[1] })),
+      errors: get(now, 'signup_error', 'count'),
+      shop: shop
+    };
+  };
+
   const byEvent = {};
   q(['eventName'], ['eventCount']).forEach(r => { byEvent[r[0]] = r[1]; });
   const scrolls = {}, plays = {};
@@ -139,10 +180,10 @@ function getReport(slug, days) {
     funnel: {
       visits: totalNow.sessions,
       engaged: (q([], ['engagedSessions'])[0] || [0])[0],
-      intent: (q([], ['sessions'], { events: ['video_play', 'video_start', 'social_click', 'add_to_cart'].concat(WINS) })[0] || [0])[0],
+      intent: (q([], ['sessions'], { events: ['video_play', 'video_start', 'social_click', 'add_to_cart'].concat(siteWins) })[0] || [0])[0],
       wins: totalNow.winSessions
     },
-    winTypes: WINS.filter(n => n !== 'purchase' || site.store).map(n => ({ name: n, count: byEvent[n] || 0 })),
+    winTypes: siteWins.filter(n => n !== 'purchase' || site.store).map(n => ({ name: n, count: byEvent[n] || 0 })),
     channels: withWins('sessionDefaultChannelGroup'),
     sources: withWins('sessionSourceMedium'),
     campaigns: withWins('sessionCampaignName').filter(c => !/^\(/.test(c.name)),
@@ -155,6 +196,7 @@ function getReport(slug, days) {
       ({ name: r[0], views: r[1], avgTime: r[3] ? r[2] / r[3] : 0, readRate: r[1] ? Math.min(1, (scrolls[r[0]] || 0) / r[1]) : 0, plays: plays[r[0]] || 0 })),
     heat: q(['dayOfWeek', 'hour'], ['sessions']).map(r => ({ d: Number(r[0]), h: Number(r[1]), sessions: r[2] })),
     store: site.store ? storeReport() : null,
+    movie: site.movie ? movieReport() : null,
     health: siteHealth(slug),
     updated: new Date().toISOString()
   };

@@ -18,3 +18,10 @@ only the Google account that deploys it can open it. `site/assets/track.js` is t
 
 To leave your own visits out, open each site once with `?notrack=1` on every device you use.
 If visitors from the EU or UK matter to you, add a cookie consent banner and a privacy notice.
+
+## Watch The Score goals
+
+The dashboard counts three goals for the movie site: email signups (only when the form shows success), trailer plays
+and store click-throughs. It also shows the signup funnel, trailer watch depth and, for shoppers who came from the
+movie site, carts and sales in Bloom Shop. `track.js` reads these from the page's element IDs (`play-trigger`,
+`notification-trigger`, `subscription-form`, `subscription-feedback`), so keep those names if the page is redesigned.

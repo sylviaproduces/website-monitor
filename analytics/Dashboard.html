@@ -45,7 +45,7 @@ const demoMode = !BOOT;
 const SITES = BOOT ? BOOT.sites : [
   {slug:'bloom-visuals',name:'Bloom Visuals',host:'bloomvisuals.tv'},
   {slug:'bloom-shop',name:'Bloom Shop',host:'shop.bloomvisuals.tv',store:true},
-  {slug:'watch-the-score',name:'Watch The Score',host:'watchthescoremovie.com'},
+  {slug:'watch-the-score',name:'Watch The Score',host:'watchthescoremovie.com',movie:true},
   {slug:'sylvia-produces',name:'Sylvia Produces',host:'sylviaproduces.github.io'}];
 let slug = BOOT ? BOOT.slug : SITES[0].slug, days = 28, seq = 0;
 const $ = id => document.getElementById(id);
@@ -92,7 +92,7 @@ function insights(r) {
   const out = [], c = r.cur, overall = rate(c.winSessions, c.sessions);
   if (!c.sessions) return [['No visits recorded yet', 'Check that the tracking tag is on the site. New data can take up to 48 hours to appear.']];
   if (c.sessions < 100) out.push(['Small sample', `Only ${num(c.sessions)} visits in this period, so treat percentages as hints.`]);
-  if (!c.wins) out.push(['No wins yet', 'Make sure visitors can sign up, watch or contact you from the first screen.']);
+  if (!c.wins && !r.movie) out.push(['No wins yet', 'Make sure visitors can sign up, watch or contact you from the first screen.']);
   const weak = r.landing.filter(l => l.sessions >= 20 && l.engRate < c.engagementRate - .1)[0];
   if (weak) out.push([`Fix the landing page ${weak.name}`, `Only ${pct(weak.engRate)} of visits engage, against ${pct(c.engagementRate)} site-wide. Sharpen the headline and first screen.`]);
   const m = r.devices.filter(d => d.name === 'mobile')[0], d = r.devices.filter(d => d.name === 'desktop')[0];
@@ -106,6 +106,19 @@ function insights(r) {
   if (r.store) {
     const [, cart, , bought] = r.store.steps.map(s => s.v);
     if (cart >= 10 && bought < cart * .3) out.unshift(['Carts are being abandoned', `${num(cart)} visits added to cart and ${num(bought)} bought. Check shipping cost and sold-out sizes.`]);
+  }
+  if (r.movie) {
+    const [visits, opened, sent, done] = r.movie.signup.map(s => s.v);
+    const [played, , half, , finished] = r.movie.trailer.map(s => s.v);
+    const top = [];
+    if (r.movie.errors) top.push(['Signups are failing', `The form showed an error ${num(r.movie.errors)} times. Try it yourself and check Klaviyo.`]);
+    if (visits >= 30 && opened < visits * .08) top.push(['Few people open the signup form', `Only ${pct(rate(opened, visits))} of visits do. Say what they get next to the button, or ask for the email right after the trailer.`]);
+    if (opened >= 20 && sent < opened * .4) top.push(['People open the form and leave', `${pct(rate(sent, opened))} of those who open it press submit. Shorten the text and lead with the reward.`]);
+    if (sent >= 20 && done < sent * .8) top.push(['Submits are not finishing', `${pct(rate(done, sent))} of submits succeed.`]);
+    if (visits >= 30 && played < visits * .3) top.push(['Most visitors skip the trailer', `${pct(rate(played, visits))} press play. Test another poster frame or a clearer play button.`]);
+    if (played >= 20 && half < played * .5) top.push(['The trailer loses people early', `${pct(rate(half, played))} reach halfway. Put the strongest moment in the first seconds.`]);
+    if (played >= 20 && finished >= played * .3 && done < finished * .3) top.push(['Ask for the email when the trailer ends', `${num(finished)} visits finished the trailer. That is your warmest moment to offer first access.`]);
+    out.unshift(...top);
   }
   return out.slice(0, 4);
 }
@@ -121,17 +134,30 @@ function heat(rows) {
 }
 
 const table = (head, rows) => rows.length ? `<details><summary class="muted">Show table</summary><table><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr>${rows.map(r => `<tr>${r.map(v => `<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</table></details>` : '';
+const goalCard = (g, visits) => kpi(g.name, g.count, g.prev, num).replace(/<\/div>$/, `<div class="muted">${pct(rate(g.visits, visits))} of visits</div></div>`);
+function movie(m, visits) {
+  return '<h2>Your goals</h2><div class="kpis">' + m.goals.map(g => goalCard(g, visits)).join('') + '</div>' +
+    '<div class="grid" style="margin-top:12px">' +
+    card('Signup funnel (visits)', bars(m.signup, s => s.v, s => `${num(s.v)} · ${pct(rate(s.v, m.signup[0].v))}`) + (m.errors ? `<p class="down">${num(m.errors)} signup errors shown</p>` : '')) +
+    card('How far people watch the trailer (visits)', bars(m.trailer, s => s.v, s => `${num(s.v)} · ${pct(rate(s.v, m.trailer[0].v))}`)) +
+    card('What people click', bars(m.clicks, s => s.v, s => `${num(s.v)} clicks`)) +
+    (m.shop ? card('From merch click to sale (visits)', bars(m.shop.steps, s => s.v, s => num(s.v)) + `<p class="muted">Store revenue from this site: ${money(m.shop.revenue)}</p>`) : '') +
+    '</div>';
+}
 const winTable = items => table(['Name','Visits','Wins','Win rate'], items.map(i => [i.name, i.sessions, i.wins, pct(rate(i.wins, i.sessions))]));
 
 function render(r) {
   const c = r.cur, p = r.prev, site = SITES.filter(s => s.slug === slug)[0];
   const f = r.funnel, steps = [['Visits', f.visits], ['Engaged', f.engaged], ['Showed interest', f.intent], ['Win', f.wins]].map(([name, v]) => ({name, v}));
+  const winName = r.movie ? 'Email signups' : 'Wins';
   $('app').innerHTML =
     (demoMode ? '<div class="banner"><b>Sample data.</b> These numbers are made up to show the layout. They are not your traffic.</div>' : '') +
+    (r.movie ? movie(r.movie, c.sessions) : '') +
+    (r.movie ? '<h2>Traffic</h2>' : '') +
     '<div class="kpis">' +
       kpi('Visitors', c.users, p.users, num, r.daily.map(d => d.users)) +
-      kpi('Wins', c.wins, p.wins, num, r.daily.map(d => d.wins)) +
-      kpi('Win rate (per visit)', rate(c.winSessions, c.sessions), rate(p.winSessions, p.sessions), pct) +
+      kpi(winName, c.wins, p.wins, num, r.daily.map(d => d.wins)) +
+      kpi(r.movie ? 'Signup rate (per visit)' : 'Win rate (per visit)', rate(c.winSessions, c.sessions), rate(p.winSessions, p.sessions), pct) +
       kpi('Visits', c.sessions, p.sessions, num) +
       kpi('Engagement rate', c.engagementRate, p.engagementRate, pct) +
       kpi('Time engaged per visitor', c.avgTime, p.avgTime, dur) +
@@ -149,14 +175,14 @@ function render(r) {
     '<h2>Do this next</h2><div class="grid">' + insights(r).map(([t, b]) => `<div class="card todo"><b>${esc(t)}</b>${esc(b)}</div>`).join('') + '</div>' +
     '<h2>Trend and results</h2><div class="grid">' +
       card('Visitors per day', line(r.daily, r.prevDaily, 'users', 'Visitors')) +
-      card('Wins per day', line(r.daily, r.prevDaily, 'wins', 'Wins')) +
-      card('From visit to win', bars(steps, s => s.v, s => `${num(s.v)} · ${pct(rate(s.v, f.visits))}`)) +
-      card('Wins by type', bars(r.winTypes.map(w => ({name: LABEL[w.name], v: w.count})), i => i.v, i => num(i.v))) +
+      card(winName + ' per day', line(r.daily, r.prevDaily, 'wins', winName)) +
+      (r.movie ? '' : card('From visit to win', bars(steps, s => s.v, s => `${num(s.v)} · ${pct(rate(s.v, f.visits))}`)) +
+      card('Wins by type', bars(r.winTypes.map(w => ({name: LABEL[w.name], v: w.count})), i => i.v, i => num(i.v)))) +
     '</div><h2>Where to promote</h2><div class="grid">' +
       card('Channels', winBars(r.channels) + winTable(r.channels)) +
       card('Sources', winBars(r.sources) + winTable(r.sources)) +
       card('Campaigns (tagged links)', winBars(r.campaigns) + winTable(r.campaigns)) +
-      card('Tagged link builder', `<div class="noprint"><select id="ch" aria-label="Where you will post"><option value="instagram/social">Instagram</option><option value="tiktok/social">TikTok</option><option value="facebook/social">Facebook</option><option value="youtube/video">YouTube</option><option value="vimeo/video">Vimeo</option><option value="newsletter/email">Email newsletter</option></select><input id="camp" aria-label="Campaign name" placeholder="Campaign name, e.g. trailer-launch"><input id="link" aria-label="Tagged link" readonly><button id="copy">Copy link</button></div>`) +
+      card('Tagged link builder', `<div class="noprint"><select id="ch" aria-label="Where you will post"><option value="instagram/social">Instagram</option><option value="tiktok/social">TikTok</option><option value="facebook/social">Facebook</option><option value="youtube/video">YouTube</option><option value="vimeo/video">Vimeo</option><option value="newsletter/email">Email newsletter</option><option value="festival/qr">Festival or event QR code</option><option value="press/referral">Press article</option><option value="imdb/referral">IMDb</option><option value="partner/referral">Partner</option></select><input id="camp" aria-label="Campaign name" placeholder="Campaign name, e.g. trailer-launch"><input id="link" aria-label="Tagged link" readonly><button id="copy">Copy link</button></div>`) +
     '</div><h2>What content to make</h2><div class="grid">' +
       card('Most viewed pages', bars(r.pages, i => i.views, i => `${num(i.views)} views`) + table(['Page','Views','Avg time','Read to end','Video plays'], r.pages.map(i => [i.name, i.views, dur(i.avgTime), pct(i.readRate), i.plays]))) +
       card('Time spent per page', bars(r.pages, i => i.avgTime, i => dur(i.avgTime))) +
@@ -199,7 +225,15 @@ function demo() {
   const store = SITES.filter(s => s.slug === slug)[0].store ? {revenue: 640, prevRevenue: 510, orders: 19, prevOrders: 15,
     steps: [['Viewed a product', 310], ['Added to cart', 74], ['Started checkout', 33], ['Bought', 19]].map(([name, v]) => ({name, v})),
     products: [['Official Movie Poster', 180, 31, 9, 112], ['Trucker Hat (red)', 122, 24, 7, 175], ['Revenge Thriller Tee', 96, 19, 5, 165]].map(([name, views, carts, sold, revenue]) => ({name, views, carts, sold, revenue}))} : null;
-  return {store, cur, prev, daily, prevDaily, pages, heat: heatRows, health: 74, updated: new Date().toISOString(),
+  const steps = list => list.map(([name, v]) => ({name, v}));
+  const film = SITES.filter(s => s.slug === slug)[0].movie ? {errors: 2,
+    goals: [['Email signups', cur.wins, prev.wins, .9], ['Trailer plays', Math.round(S * .44), Math.round(S * .37), .38], ['Store click-throughs', Math.round(S * .07), Math.round(S * .06), .06]]
+      .map(([name, count, before, share]) => ({name, count, prev: before, visits: name === 'Email signups' ? cur.winSessions : Math.round(S * share)})),
+    signup: steps([['Visits', S], ['Opened the form', Math.round(S * .14)], ['Pressed submit', Math.round(S * .07)], ['Signed up', cur.winSessions]]),
+    trailer: steps([['Pressed play', Math.round(S * .38)], ['Watched 25%', Math.round(S * .29)], ['Watched 50%', Math.round(S * .21)], ['Watched 75%', Math.round(S * .16)], ['Finished', Math.round(S * .13)]]),
+    clicks: steps([['Play trailer', Math.round(S * .44)], ['Get first access', Math.round(S * .16)], ['Shop merch', Math.round(S * .07)], ['Instagram', Math.round(S * .05)], ['IMDb', Math.round(S * .03)]]),
+    shop: {revenue: 75, steps: steps([['Clicked Shop merch', Math.round(S * .06)], ['Arrived in the store', Math.round(S * .055)], ['Added to cart', 6], ['Bought', 2]])}} : null;
+  return {movie: film, store, cur, prev, daily, prevDaily, pages, heat: heatRows, health: 74, updated: new Date().toISOString(),
     funnel: {visits: S, engaged: Math.round(S * cur.engagementRate), intent: Math.round(S * .21), wins: cur.winSessions},
     winTypes: [['sign_up', .5], ['watch_click', .3], ['generate_lead', .2]].map(([name, s]) => ({name, count: Math.round(cur.wins * s)})),
     channels: split([['Organic Social', .38, .03], ['Direct', .27, .04], ['Organic Search', .18, .05], ['Email', .11, .12], ['Referral', .06, .02]]),

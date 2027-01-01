@@ -25,3 +25,12 @@ The dashboard counts three goals for the movie site: email signups (only when th
 and store click-throughs. Every site also lists addresses that showed a "not found" page. It also shows the signup funnel, trailer watch depth and, for shoppers who came from the
 movie site, carts and sales in Bloom Shop. `track.js` reads these from the page's element IDs (`play-trigger`,
 `notification-trigger`, `subscription-form`, `subscription-feedback`), so keep those names if the page is redesigned.
+
+## Bloom Visuals (bloomvisuals.tv)
+
+The dashboard's goals are quote requests, video plays and store click-throughs.
+`generate_lead` fires only when the /vfx form confirms the request was sent; its value is the
+low end of the estimate shown. Other events: `calculator_use`, `select_content` (effect picked),
+`quote_button`, `quote_start`, `quote_submit`, `quote_error`, `quote_send_failed`, `project_open`,
+`video_play`, `email_click`. If the form's element ids change (`tform`, `tdone`, `terr`, `total`),
+update `site/assets/track.js`.

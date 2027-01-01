@@ -1,6 +1,6 @@
 /** Private analytics dashboard for Sylvia's sites. Deploy as a web app: access "Only myself". */
 const SITES = [
-  { slug: 'bloom-visuals', name: 'Bloom Visuals', host: 'bloomvisuals.tv' },
+  { slug: 'bloom-visuals', name: 'Bloom Visuals', host: 'bloomvisuals.tv', quote: true, wins: ['generate_lead'] },
   { slug: 'bloom-shop', name: 'Bloom Shop', host: 'shop.bloomvisuals.tv', store: true },
   { slug: 'watch-the-score', name: 'Watch The Score', host: 'watchthescoremovie.com', movie: true, wins: ['sign_up'] },
   { slug: 'sylvia-produces', name: 'Sylvia Produces', host: 'sylviaproduces.github.io' }
@@ -61,7 +61,7 @@ function getReport(slug, days) {
   const property = PropertiesService.getScriptProperties().getProperty(slug);
   if (!property) throw new Error('Run setup() in the Apps Script editor first.');
   const cache = CacheService.getUserCache();
-  const key = 'v3:' + slug + ':' + days;
+  const key = 'v4:' + slug + ':' + days;
   const siteWins = site.wins || WINS;
   const hit = cache.get(key);
   if (hit) return JSON.parse(hit);
@@ -126,42 +126,70 @@ function getReport(slug, days) {
     };
   };
 
-  // The movie site: its three goals, the signup and trailer funnels, and what happens in the store.
-  const movieReport = () => {
-    const events = range => {
-      const out = {};
-      q(['eventName'], ['eventCount', 'sessions'], { range: range }).forEach(r => { out[r[0]] = { count: r[1], visits: r[2] }; });
-      return out;
-    };
-    const now = events(cur), before = events(prev);
-    const get = (set, name, key) => set[name] ? set[name][key] : 0;
-    const step = (name, event) => ({ name: name, v: get(now, event, 'visits') });
-    const goal = (name, event) => ({ name: name, count: get(now, event, 'count'), prev: get(before, event, 'count'), visits: get(now, event, 'visits') });
-    const social = {};
-    q(['linkDomain'], ['eventCount'], { events: ['social_click'] }).forEach(r => { social[r[0]] = r[1]; });
+  // Event counts and visits by name, for the sites with their own goals.
+  const events = range => {
+    const out = {};
+    q(['eventName'], ['eventCount', 'sessions'], { range: range }).forEach(r => { out[r[0]] = { count: r[1], visits: r[2] }; });
+    return out;
+  };
+  const get = (set, name, key) => set[name] ? set[name][key] : 0;
+  const goalsFrom = (now, before) => (name, event) => ({ name: name, count: get(now, event, 'count'), prev: get(before, event, 'count'), visits: get(now, event, 'visits') });
+  const social = () => {
+    const out = {};
+    q(['linkDomain'], ['eventCount'], { events: ['social_click'] }).forEach(r => { out[r[0]] = r[1]; });
+    return out;
+  };
 
-    // Shoppers who arrived in the store from this site (tagged by track.js).
-    let shop = null;
+  // Shoppers who arrived in the store from this site (tagged by track.js).
+  const shopFrom = (label, clicked) => {
     const store = PropertiesService.getScriptProperties().getProperty('bloom-shop');
-    if (store) {
-      const from = { filter: { fieldName: 'sessionSource', stringFilter: { value: site.host } } };
-      const seen = {};
-      q(['eventName'], ['sessions'], { property: store, filter: from }).forEach(r => { seen[r[0]] = r[1]; });
-      const sales = q([], ['sessions', 'purchaseRevenue'], { property: store, filter: from })[0] || [0, 0];
-      shop = {
-        revenue: sales[1],
-        steps: [step('Clicked Shop merch', 'store_click'), { name: 'Arrived in the store', v: sales[0] },
-          { name: 'Added to cart', v: seen.add_to_cart || 0 }, { name: 'Bought', v: seen.purchase || 0 }]
-      };
-    }
+    if (!store) return null;
+    const from = { filter: { fieldName: 'sessionSource', stringFilter: { value: site.host } } };
+    const seen = {};
+    q(['eventName'], ['sessions'], { property: store, filter: from }).forEach(r => { seen[r[0]] = r[1]; });
+    const sales = q([], ['sessions', 'purchaseRevenue'], { property: store, filter: from })[0] || [0, 0];
+    return {
+      revenue: sales[1],
+      steps: [{ name: label, v: clicked }, { name: 'Arrived in the store', v: sales[0] },
+        { name: 'Added to cart', v: seen.add_to_cart || 0 }, { name: 'Bought', v: seen.purchase || 0 }]
+    };
+  };
+
+  // The movie site: its three goals and the signup and trailer funnels.
+  const movieReport = () => {
+    const now = events(cur), goal = goalsFrom(now, events(prev)), links = social();
+    const step = (name, event) => ({ name: name, v: get(now, event, 'visits') });
     return {
       goals: [goal('Email signups', 'sign_up'), goal('Trailer plays', 'video_play'), goal('Store click-throughs', 'store_click')],
       signup: [{ name: 'Visits', v: totalNow.sessions }, step('Opened the form', 'signup_open'), step('Pressed submit', 'signup_submit'), step('Signed up', 'sign_up')],
       trailer: [step('Pressed play', 'video_play'), step('Watched 25%', 'trailer_25'), step('Watched 50%', 'trailer_50'), step('Watched 75%', 'trailer_75'), step('Finished', 'trailer_complete')],
       clicks: [['Play trailer', get(now, 'video_play', 'count')], ['Get first access', get(now, 'signup_open', 'count')], ['Shop merch', get(now, 'store_click', 'count')],
-        ['Instagram', social['instagram.com'] || 0], ['IMDb', social['imdb.com'] || 0]].map(c => ({ name: c[0], v: c[1] })),
+        ['Instagram', links['instagram.com'] || 0], ['IMDb', links['imdb.com'] || 0]].map(c => ({ name: c[0], v: c[1] })),
       errors: get(now, 'signup_error', 'count'),
-      shop: shop
+      shop: shopFrom('Clicked Shop merch', get(now, 'store_click', 'visits'))
+    };
+  };
+
+  // The studio site: the VFX quote funnel, what people price and watch, and store visits.
+  const quoteReport = () => {
+    const now = events(cur), goal = goalsFrom(now, events(prev)), links = social();
+    const step = (name, event) => ({ name: name, v: get(now, event, 'visits') });
+    const vfx = { filter: { fieldName: 'pagePath', stringFilter: { matchType: 'BEGINS_WITH', value: '/vfx' } } };
+    const value = range => (q([], ['eventValue'], { range: range, events: ['generate_lead'] })[0] || [0])[0];
+    return {
+      goals: [goal('Quote requests', 'generate_lead'), goal('Video plays', 'video_play'), goal('Store click-throughs', 'store_click')],
+      value: value(cur), prevValue: value(prev),
+      funnel: [{ name: 'Visits', v: totalNow.sessions }, { name: 'Saw the VFX page', v: (q([], ['sessions'], { filter: vfx })[0] || [0])[0] },
+        step('Tried the calculator', 'calculator_use'), step('Started the form', 'quote_start'), step('Pressed send', 'quote_submit'), step('Quote sent', 'generate_lead')],
+      effects: q(['contentId'], ['eventCount'], { events: ['select_content'], limit: 10 }).filter(r => r[0] !== '(not set)').map(r => ({ name: r[0], v: r[1] })),
+      videos: q(['videoTitle'], ['eventCount'], { events: ['video_play'], limit: 10 }).filter(r => r[0] && r[0] !== '(not set)').map(r => ({ name: r[0], v: r[1] })),
+      clicks: [['Get my exact quote', get(now, 'quote_button', 'count')], ['Opened a project', get(now, 'project_open', 'count')], ['Shop links', get(now, 'store_click', 'count')],
+        ['Email us', get(now, 'email_click', 'count')], ['YouTube', links['youtube.com'] || 0], ['Instagram', links['instagram.com'] || 0], ['Patreon', links['patreon.com'] || 0]]
+        .map(c => ({ name: c[0], v: c[1] })),
+      errors: get(now, 'quote_error', 'count'),
+      failed: get(now, 'quote_send_failed', 'count'),
+      optins: get(now, 'sign_up', 'count'),
+      shop: shopFrom('Clicked a shop link', get(now, 'store_click', 'visits'))
     };
   };
 
@@ -169,7 +197,7 @@ function getReport(slug, days) {
   q(['eventName'], ['eventCount']).forEach(r => { byEvent[r[0]] = r[1]; });
   const scrolls = {}, plays = {};
   q(['pagePath'], ['eventCount'], { events: ['scroll'] }).forEach(r => { scrolls[r[0]] = r[1]; });
-  q(['pagePath'], ['eventCount'], { events: ['video_play', 'video_start'] }).forEach(r => { plays[r[0]] = r[1]; });
+  q(['pagePath'], ['eventCount'], { events: site.quote ? ['video_play'] : ['video_play', 'video_start'] }).forEach(r => { plays[r[0]] = r[1]; });
   const totalNow = totals(cur);
 
   const report = {
@@ -202,6 +230,7 @@ function getReport(slug, days) {
     }).map(r => ({ name: r[0], from: r[1], views: r[2] })),
     store: site.store ? storeReport() : null,
     movie: site.movie ? movieReport() : null,
+    quote: site.quote ? quoteReport() : null,
     health: siteHealth(slug),
     updated: new Date().toISOString()
   };

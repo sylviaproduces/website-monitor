@@ -32,9 +32,10 @@
   document.head.append(s);
 
   const STORE = 'shop.bloomvisuals.tv';
+  const studio = host === 'bloomvisuals.tv';
   const BOOKING = /(^|\.)(calendly\.com|cal\.com)$/;
   const WATCH = /(^|\.)(tv\.apple\.com|primevideo\.com|amazon\.com|tubitv\.com|eventbrite\.com|gumroad\.com)$/;
-  const SOCIAL = /(^|\.)(instagram\.com|tiktok\.com|facebook\.com|youtube\.com|youtu\.be|vimeo\.com|linkedin\.com|imdb\.com)$/;
+  const SOCIAL = /(^|\.)(instagram\.com|patreon\.com|tiktok\.com|facebook\.com|youtube\.com|youtu\.be|vimeo\.com|linkedin\.com|imdb\.com)$/;
 
   document.addEventListener('click', (e) => {
     const el = e.target.closest?.('a[href], #play-trigger, [data-ga]');
@@ -44,6 +45,12 @@
     if (el.dataset.ga === 'watch') return gtag('event', 'watch_click');
     if (el.dataset.ga === 'inquiry') return gtag('event', 'generate_lead');
     if (!el.href) return;
+    // Bloom Visuals counts an inquiry only when a quote is actually sent, and plays are counted below.
+    if (studio) {
+      if (el.protocol === 'mailto:') return gtag('event', 'email_click');
+      if (/youtube\.com\/shorts\//.test(el.href)) return gtag('event', 'video_play', { video_title: el.closest('.card')?.querySelector('h3')?.textContent || 'VFX example' });
+      if (/youtube\.com\/watch/.test(el.href)) return;
+    }
     let u;
     try { u = new URL(el.href, location.href); } catch { return; }
     if (u.hostname === STORE) {
@@ -66,6 +73,8 @@
   const sent = new WeakMap();
   document.addEventListener('submit', (e) => {
     const f = e.target;
+    // The quote form checks itself, so count every press here and the success separately.
+    if (f.id === 'tform') { if (!f.querySelector('#hp2')?.value) gtag('event', 'quote_submit'); return; }
     const email = f.querySelector('input[type=email]');
     if (!email || !f.checkValidity() || f.querySelector('input[name=website]')?.value) return;
     if (Date.now() - (sent.get(f) || 0) < 5000) return;
@@ -116,11 +125,60 @@
     if (info.playerState === 0) mark('trailer_complete');
   });
 
+  // Bloom Visuals: the quote funnel, which effects people price, and what they watch.
+  if (studio) {
+    let tried = false, started = false;
+    const once = () => { if (!tried) { tried = true; gtag('event', 'calculator_use'); } };
+    document.addEventListener('click', (e) => {
+      const tile = e.target.closest?.('.vfx .tile');
+      if (tile && tile.getAttribute('aria-pressed') !== 'true') {
+        gtag('event', 'select_content', { content_type: 'vfx_effect', content_id: tile.textContent.trim() });
+      }
+      if (e.target.closest?.('.vfx .tile, .vfx #quick button, .vfx #s [data-fx], .vfx #less, .vfx #more')) once();
+      if (e.target.closest?.('.vfx #ask, .vfx #go')) gtag('event', 'quote_button');
+    }, true);
+    document.addEventListener('input', (e) => {
+      if (e.target.closest?.('.vfx #n')) once();
+      if (!started && e.target.closest?.('#tform')) { started = true; gtag('event', 'quote_start'); }
+    }, true);
+
+    const seen = new WeakSet();
+    const added = (node) => {
+      const all = (selector) => [...(node.matches(selector) ? [node] : []), ...node.querySelectorAll(selector)];
+      for (const f of all('iframe')) {
+        if (seen.has(f) || !/youtube(-nocookie)?\.com\/embed|player\.vimeo\.com/.test(f.src)) continue;
+        seen.add(f);
+        gtag('event', 'video_play', { video_title: f.title.replace(/( (youtube|vimeo))? video$/, '') });
+      }
+      for (const d of all('[role="dialog"][aria-label$="project details"]')) {
+        gtag('event', 'project_open', { video_title: d.getAttribute('aria-label').replace(/ project details$/, '') });
+      }
+    };
+    new MutationObserver((changes) => {
+      const shown = new Set(); // the form hides and shows its message in one step
+      for (const c of changes) {
+        if (c.type === 'childList') { for (const n of c.addedNodes) if (n.nodeType === 1) added(n); continue; }
+        const el = c.target;
+        if (el.hidden || shown.has(el)) continue;
+        shown.add(el);
+        if (el.id === 'terr') gtag('event', el.textContent.startsWith("That didn't send") ? 'quote_send_failed' : 'quote_error');
+        if (el.id === 'tdone') {
+          // The lowest figure of the estimate the visitor was shown.
+          const figures = document.querySelectorAll('#total b');
+          const low = Number(figures[figures.length - 1]?.textContent.match(/\$([\d,]+)/)?.[1].replace(/,/g, '') || 0);
+          gtag('event', 'generate_lead', { value: low, currency: 'USD' });
+          if (document.getElementById('mkt')?.checked) gtag('event', 'sign_up');
+          started = false;
+        }
+      }
+    }).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['hidden'] });
+  }
+
   // Embedded players are cross-origin; a click inside one shows up as the window losing focus.
   const played = new WeakSet();
   addEventListener('blur', () => setTimeout(() => {
     const f = document.activeElement;
-    if (document.getElementById('play-trigger')) return; // counted on the play button
+    if (studio || document.getElementById('play-trigger')) return; // counted elsewhere
     if (f?.tagName === 'IFRAME' && /youtube|vimeo/.test(f.src) && !played.has(f)) {
       played.add(f);
       gtag('event', 'video_play');

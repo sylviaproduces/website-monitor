@@ -92,7 +92,7 @@ function insights(r) {
   const out = [], c = r.cur, overall = rate(c.winSessions, c.sessions);
   if (!c.sessions) return [['No visits recorded yet', 'Check that the tracking tag is on the site. New data can take up to 48 hours to appear.']];
   if (c.sessions < 100) out.push(['Small sample', `Only ${num(c.sessions)} visits in this period, so treat percentages as hints.`]);
-  if (!c.wins && !custom) out.push(['No wins yet', 'Make sure visitors can sign up, watch or contact you from the first screen.']);
+  if (!c.wins && !r.movie && !r.quote) out.push(['No wins yet', 'Make sure visitors can sign up, watch or contact you from the first screen.']);
   const weak = r.landing.filter(l => l.sessions >= 20 && l.engRate < c.engagementRate - .1)[0];
   if (weak) out.push([`Fix the landing page ${weak.name}`, `Only ${pct(weak.engRate)} of visits engage, against ${pct(c.engagementRate)} site-wide. Sharpen the headline and first screen.`]);
   const m = r.devices.filter(d => d.name === 'mobile')[0], d = r.devices.filter(d => d.name === 'desktop')[0];

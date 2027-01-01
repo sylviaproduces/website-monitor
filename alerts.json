@@ -1,0 +1,81 @@
+{
+ "generatedAt": "2027-01-01T22:58:52.466Z",
+ "sites": [
+  {
+   "slug": "bloom-visuals",
+   "name": "Bloom Visuals",
+   "url": "https://bloomvisuals.tv/",
+   "health": 100,
+   "alerts": [
+    {
+     "severity": "info",
+     "kind": "visual",
+     "title": "2 page(s) look noticeably different since the last run",
+     "items": [
+      "https://bloomvisuals.tv/ (desktop): 53.14% of pixels changed",
+      "https://bloomvisuals.tv/ (mobile): 44.53% of pixels changed"
+     ],
+     "more": 0
+    }
+   ]
+  },
+  {
+   "slug": "bloom-visually",
+   "name": "Bloom Visually",
+   "url": "https://bloomvisually.com/",
+   "health": 99,
+   "alerts": [
+    {
+     "severity": "info",
+     "kind": "visual",
+     "title": "2 page(s) look noticeably different since the last run",
+     "items": [
+      "https://bloomvisually.com/ (desktop): 53.14% of pixels changed",
+      "https://bloomvisually.com/ (mobile): 44.53% of pixels changed"
+     ],
+     "more": 0
+    }
+   ]
+  },
+  {
+   "slug": "bloom-shop",
+   "name": "Bloom Shop",
+   "url": "https://shop.bloomvisuals.tv/",
+   "health": 62,
+   "alerts": [
+    {
+     "severity": "warning",
+     "kind": "console-errors",
+     "title": "1 new JavaScript error(s)",
+     "items": [
+      "Unsafe attempt to load URL https://cdn.shopify.com/shopifycloud/customer-authentication-web/production/sprite-819a6a.svg from frame with URL https://shopify.com/authentication/100138385688/login?analytics_trace_id=49a2ba45-0470-4103-acfc-419b9d4c1417&client_id=fbad584f-ebb2-46ad-a57f-e9ffbe8267c7&lo (on https://shop.bloomvisuals.tv/customer_authentication/redirect?locale=en&region_country=US)"
+     ],
+     "more": 0
+    },
+    {
+     "severity": "info",
+     "kind": "mobile",
+     "title": "298 new mobile layout issue(s)",
+     "items": [
+      "6 tap targets smaller than 24×24px — https://shop.bloomvisuals.tv/policies/privacy-policy",
+      "6 tap targets smaller than 24×24px — https://shop.bloomvisuals.tv/policies/refund-policy",
+      "10 tap targets smaller than 24×24px — https://shop.bloomvisuals.tv/products/the-score-poster-tee?pr_prod_strat=e5_desc&pr_rec_id=eab61b4bc&pr_rec_pid=10465162920216&pr_ref_pid=10402532000024&pr_request_id=4f06429a-a21a-4a2b-b2bf-de2f192570aa-1798843705&pr_seq=uniform",
+      "Content overflows the 390px viewport by 42px — https://shop.bloomvisuals.tv/products/the-score-t-shirt?pr_prod_strat=e5_desc&pr_rec_id=eab61b4bc&pr_rec_pid=10402525479192&pr_ref_pid=10402532000024&pr_request_id=4f06429a-a21a-4a2b-b2bf-de2f192570aa-1798843705&pr_seq=uniform",
+      "10 tap targets smaller than 24×24px — https://shop.bloomvisuals.tv/products/the-score-t-shirt?pr_prod_strat=e5_desc&pr_rec_id=eab61b4bc&pr_rec_pid=10402525479192&pr_ref_pid=10402532000024&pr_request_id=4f06429a-a21a-4a2b-b2bf-de2f192570aa-1798843705&pr_seq=uniform",
+      "10 tap targets smaller than 24×24px — https://shop.bloomvisuals.tv/products/the-score-logo-tee-white?pr_prod_strat=e5_desc&pr_rec_id=eab61b4bc&pr_rec_pid=10468131995928&pr_ref_pid=10402532000024&pr_request_id=4f06429a-a21a-4a2b-b2bf-de2f192570aa-1798843705&pr_seq=uniform",
+      "13 tap targets smaller than 24×24px — https://shop.bloomvisuals.tv/products/bloom-visuals-ultrasoft-t-shirt?pr_prod_strat=e5_desc&pr_rec_id=eab61b4bc&pr_rec_pid=10402525249816&pr_ref_pid=10402532000024&pr_request_id=4f06429a-a21a-4a2b-b2bf-de2f192570aa-1798843705&pr_seq=uniform",
+      "18 tap targets smaller than 24×24px — https://shop.bloomvisuals.tv/products/the-score-revenge-tee?pr_prod_strat=e5_desc&pr_rec_id=8e4b43ccb&pr_rec_pid=10604551307544&pr_ref_pid=10463170363672&pr_request_id=5ceb597a-1d9c-422f-8fba-52232e8db76c-1798843708&pr_seq=uniform",
+      "6 tap targets smaller than 24×24px — https://shop.bloomvisuals.tv/products/rolled-poster-the-score-thriller-print?pr_prod_strat=jac&pr_rec_id=8e4b43ccb&pr_rec_pid=10468133339416&pr_ref_pid=10463170363672&pr_request_id=5ceb597a-1d9c-422f-8fba-52232e8db76c-1798843708&pr_seq=uniform",
+      "10 tap targets smaller than 24×24px — https://shop.bloomvisuals.tv/products/the-score-poster-tee?pr_prod_strat=e5_desc&pr_rec_id=8e4b43ccb&pr_rec_pid=10465162920216&pr_ref_pid=10463170363672&pr_request_id=5ceb597a-1d9c-422f-8fba-52232e8db76c-1798843708&pr_seq=uniform",
+      "15 tap targets smaller than 24×24px — https://shop.bloomvisuals.tv/products/the-score-logo-tee-white?pr_prod_strat=e5_desc&pr_rec_id=8e4b43ccb&pr_rec_pid=10468131995928&pr_ref_pid=10463170363672&pr_request_id=5ceb597a-1d9c-422f-8fba-52232e8db76c-1798843708&pr_seq=uniform",
+      "10 tap targets smaller than 24×24px — https://shop.bloomvisuals.tv/products/the-score-logo-tee-white?pr_prod_strat=e5_desc&pr_rec_id=21b493379&pr_rec_pid=10468131995928&pr_ref_pid=10465162920216&pr_request_id=599d1df8-39cc-48bb-a1d2-a5a2d95a6416-1798843709&pr_seq=uniform",
+      "Content overflows the 390px viewport by 42px — https://shop.bloomvisuals.tv/products/the-score-t-shirt?pr_prod_strat=e5_desc&pr_rec_id=21b493379&pr_rec_pid=10402525479192&pr_ref_pid=10465162920216&pr_request_id=599d1df8-39cc-48bb-a1d2-a5a2d95a6416-1798843709&pr_seq=uniform",
+      "15 tap targets smaller than 24×24px — https://shop.bloomvisuals.tv/products/the-score-t-shirt?pr_prod_strat=e5_desc&pr_rec_id=21b493379&pr_rec_pid=10402525479192&pr_ref_pid=10465162920216&pr_request_id=599d1df8-39cc-48bb-a1d2-a5a2d95a6416-1798843709&pr_seq=uniform",
+      "13 tap targets smaller than 24×24px — https://shop.bloomvisuals.tv/products/the-score-revenge-tee?pr_prod_strat=e5_desc&pr_rec_id=21b493379&pr_rec_pid=10604551307544&pr_ref_pid=10465162920216&pr_request_id=599d1df8-39cc-48bb-a1d2-a5a2d95a6416-1798843709&pr_seq=uniform"
+     ],
+     "more": 283
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,708 @@
+{
+ "version": 1,
+ "site": {
+  "name": "Sylvia Produces",
+  "url": "https://sylviaproduces.github.io/",
+  "slug": "sylvia-produces"
+ },
+ "checkedAt": "2027-01-01T22:49:26.387Z",
+ "durationSec": 85,
+ "uptime": {
+  "ok": true,
+  "status": 200,
+  "responseMs": 186,
+  "httpsRedirect": true,
+  "error": null
+ },
+ "ssl": {
+  "applicable": true,
+  "valid": true,
+  "error": null,
+  "validTo": "2027-02-26T23:45:44.000Z",
+  "daysRemaining": 56,
+  "issuer": "Let's Encrypt"
+ },
+ "crawl": {
+  "pagesCrawled": 6,
+  "limitHit": false,
+  "maxPages": 300,
+  "skipped": {
+   "robots": 0,
+   "excluded": 0
+  },
+  "robotsFound": false,
+  "sitemapFound": false,
+  "sitemapUrls": 0,
+  "externalLinks": 12,
+  "avgLoadMs": 300
+ },
+ "pages": [
+  {
+   "url": "https://sylviaproduces.github.io/",
+   "depth": 0,
+   "status": 200,
+   "loadMs": 495,
+   "title": "Sylvia Produces",
+   "error": null
+  },
+  {
+   "url": "https://sylviaproduces.github.io/about.html",
+   "depth": 1,
+   "status": 200,
+   "loadMs": 246,
+   "title": "About Sylvia Okafor — Sylvia Produces",
+   "error": null
+  },
+  {
+   "url": "https://sylviaproduces.github.io/index.html",
+   "depth": 1,
+   "status": 200,
+   "loadMs": 289,
+   "title": "Sylvia Produces",
+   "error": null
+  },
+  {
+   "url": "https://sylviaproduces.github.io/case-studies/operations-shepherds-media/",
+   "depth": 1,
+   "status": 200,
+   "loadMs": 278,
+   "title": "Operations @ The Shepherds Media — Sylvia Produces",
+   "error": null
+  },
+  {
+   "url": "https://sylviaproduces.github.io/case-studies/feature-film-the-score/",
+   "depth": 1,
+   "status": 200,
+   "loadMs": 256,
+   "title": "The Score: Producing a Feature Film — Sylvia Produces",
+   "error": null
+  },
+  {
+   "url": "https://sylviaproduces.github.io/case-studies/media-operations-disney/",
+   "depth": 1,
+   "status": 200,
+   "loadMs": 236,
+   "title": "Tech Operations @ Disney — Sylvia Produces",
+   "error": null
+  }
+ ],
+ "issues": {
+  "consoleErrors": [],
+  "failedRequests": [],
+  "brokenImages": [],
+  "oversizedImages": [],
+  "seo": [
+   {
+    "type": "missing-canonical",
+    "message": "No canonical link",
+    "url": "https://sylviaproduces.github.io/",
+    "foundOn": [
+     "https://sylviaproduces.github.io/"
+    ],
+    "occurrences": 1
+   },
+   {
+    "type": "missing-canonical",
+    "message": "No canonical link",
+    "url": "https://sylviaproduces.github.io/about.html",
+    "foundOn": [
+     "https://sylviaproduces.github.io/about.html"
+    ],
+    "occurrences": 1
+   },
+   {
+    "type": "missing-canonical",
+    "message": "No canonical link",
+    "url": "https://sylviaproduces.github.io/index.html",
+    "foundOn": [
+     "https://sylviaproduces.github.io/index.html"
+    ],
+    "occurrences": 1
+   },
+   {
+    "type": "missing-canonical",
+    "message": "No canonical link",
+    "url": "https://sylviaproduces.github.io/case-studies/operations-shepherds-media/",
+    "foundOn": [
+     "https://sylviaproduces.github.io/case-studies/operations-shepherds-media/"
+    ],
+    "occurrences": 1
+   },
+   {
+    "type": "missing-canonical",
+    "message": "No canonical link",
+    "url": "https://sylviaproduces.github.io/case-studies/feature-film-the-score/",
+    "foundOn": [
+     "https://sylviaproduces.github.io/case-studies/feature-film-the-score/"
+    ],
+    "occurrences": 1
+   },
+   {
+    "type": "missing-canonical",
+    "message": "No canonical link",
+    "url": "https://sylviaproduces.github.io/case-studies/media-operations-disney/",
+    "foundOn": [
+     "https://sylviaproduces.github.io/case-studies/media-operations-disney/"
+    ],
+    "occurrences": 1
+   },
+   {
+    "type": "duplicate-title",
+    "message": "2 pages share the title \"Sylvia Produces\"",
+    "url": "https://sylviaproduces.github.io/",
+    "foundOn": [
+     "https://sylviaproduces.github.io/",
+     "https://sylviaproduces.github.io/index.html"
+    ],
+    "occurrences": 1
+   },
+   {
+    "type": "duplicate-description",
+    "message": "2 pages share the description \"Sylvia Produces is a Nevada-based producer with major-tech operations experience\"",
+    "url": "https://sylviaproduces.github.io/",
+    "foundOn": [
+     "https://sylviaproduces.github.io/",
+     "https://sylviaproduces.github.io/index.html"
+    ],
+    "occurrences": 1
+   }
+  ],
+  "mobile": [],
+  "a11y": [],
+  "brokenLinks": [],
+  "unverifiedLinks": [
+   {
+    "url": "https://www.instagram.com/thescoremovie/",
+    "status": 429,
+    "error": null,
+    "internal": false,
+    "foundOn": [
+     "https://sylviaproduces.github.io/case-studies/feature-film-the-score/"
+    ]
+   }
+  ]
+ },
+ "lighthouse": [
+  {
+   "url": "https://sylviaproduces.github.io/",
+   "mobile": {
+    "scores": {
+     "performance": 100,
+     "accessibility": 100,
+     "best-practices": 100,
+     "seo": 100
+    },
+    "metrics": {
+     "fcp": 931.5955,
+     "lcp": 1593.5955,
+     "tbt": 0,
+     "cls": 0,
+     "si": 931.5955,
+     "ttfb": 11,
+     "bytes": 144165,
+     "requests": 12
+    },
+    "opportunities": [
+     {
+      "id": "cache-insight",
+      "title": "Use efficient cache lifetimes",
+      "savingsMs": 450,
+      "savingsBytes": null,
+      "display": "Est savings of 127 KiB"
+     },
+     {
+      "id": "image-delivery-insight",
+      "title": "Improve image delivery",
+      "savingsMs": 300,
+      "savingsBytes": null,
+      "display": "Est savings of 59 KiB"
+     },
+     {
+      "id": "render-blocking-insight",
+      "title": "Render-blocking requests",
+      "savingsMs": 150,
+      "savingsBytes": null,
+      "display": "Est savings of 140 ms"
+     }
+    ],
+    "finalUrl": "https://sylviaproduces.github.io/",
+    "warnings": [],
+    "report": "lighthouse/home-mobile.html"
+   },
+   "desktop": {
+    "scores": {
+     "performance": 100,
+     "accessibility": 100,
+     "best-practices": 100,
+     "seo": 100
+    },
+    "metrics": {
+     "fcp": 254.7614,
+     "lcp": 286.7614,
+     "tbt": 0,
+     "cls": 0,
+     "si": 254.7614,
+     "ttfb": 6,
+     "bytes": 400407,
+     "requests": 14
+    },
+    "opportunities": [
+     {
+      "id": "cache-insight",
+      "title": "Use efficient cache lifetimes",
+      "savingsMs": 50,
+      "savingsBytes": null,
+      "display": "Est savings of 357 KiB"
+     }
+    ],
+    "finalUrl": "https://sylviaproduces.github.io/",
+    "warnings": [],
+    "report": "lighthouse/home-desktop.html"
+   }
+  },
+  {
+   "url": "https://sylviaproduces.github.io/about.html",
+   "mobile": {
+    "scores": {
+     "performance": 100,
+     "accessibility": 100,
+     "best-practices": 100,
+     "seo": 100
+    },
+    "metrics": {
+     "fcp": 908.2222,
+     "lcp": 1208.2222000000002,
+     "tbt": 0,
+     "cls": 0,
+     "si": 908.2222,
+     "ttfb": 8,
+     "bytes": 4627092,
+     "requests": 18
+    },
+    "opportunities": [
+     {
+      "id": "cache-insight",
+      "title": "Use efficient cache lifetimes",
+      "savingsMs": 150,
+      "savingsBytes": null,
+      "display": "Est savings of 4,139 KiB"
+     },
+     {
+      "id": "render-blocking-insight",
+      "title": "Render-blocking requests",
+      "savingsMs": 150,
+      "savingsBytes": null,
+      "display": "Est savings of 150 ms"
+     }
+    ],
+    "finalUrl": "https://sylviaproduces.github.io/about.html",
+    "warnings": [],
+    "report": "lighthouse/about-html-mobile.html"
+   },
+   "desktop": {
+    "scores": {
+     "performance": 100,
+     "accessibility": 100,
+     "best-practices": 100,
+     "seo": 100
+    },
+    "metrics": {
+     "fcp": 249.9553,
+     "lcp": 289.95529999999997,
+     "tbt": 0,
+     "cls": 0,
+     "si": 251.39563741666927,
+     "ttfb": 6,
+     "bytes": 4627344,
+     "requests": 18
+    },
+    "opportunities": [
+     {
+      "id": "cache-insight",
+      "title": "Use efficient cache lifetimes",
+      "savingsMs": 50,
+      "savingsBytes": null,
+      "display": "Est savings of 4,140 KiB"
+     },
+     {
+      "id": "image-delivery-insight",
+      "title": "Improve image delivery",
+      "savingsMs": 50,
+      "savingsBytes": null,
+      "display": "Est savings of 4,341 KiB"
+     }
+    ],
+    "finalUrl": "https://sylviaproduces.github.io/about.html",
+    "warnings": [],
+    "report": "lighthouse/about-html-desktop.html"
+   }
+  },
+  {
+   "url": "https://sylviaproduces.github.io/index.html",
+   "mobile": {
+    "scores": {
+     "performance": 100,
+     "accessibility": 100,
+     "best-practices": 100,
+     "seo": 100
+    },
+    "metrics": {
+     "fcp": 917.9272,
+     "lcp": 1517.9272,
+     "tbt": 0,
+     "cls": 0,
+     "si": 917.9272,
+     "ttfb": 90,
+     "bytes": 144218,
+     "requests": 12
+    },
+    "opportunities": [
+     {
+      "id": "cache-insight",
+      "title": "Use efficient cache lifetimes",
+      "savingsMs": 450,
+      "savingsBytes": null,
+      "display": "Est savings of 128 KiB"
+     },
+     {
+      "id": "image-delivery-insight",
+      "title": "Improve image delivery",
+      "savingsMs": 300,
+      "savingsBytes": null,
+      "display": "Est savings of 59 KiB"
+     },
+     {
+      "id": "render-blocking-insight",
+      "title": "Render-blocking requests",
+      "savingsMs": 150,
+      "savingsBytes": null,
+      "display": "Est savings of 150 ms"
+     }
+    ],
+    "finalUrl": "https://sylviaproduces.github.io/index.html",
+    "warnings": [],
+    "report": "lighthouse/index-html-mobile.html"
+   },
+   "desktop": {
+    "scores": {
+     "performance": 100,
+     "accessibility": 100,
+     "best-practices": 100,
+     "seo": 100
+    },
+    "metrics": {
+     "fcp": 258.4346,
+     "lcp": 289.4346,
+     "tbt": 0,
+     "cls": 0,
+     "si": 258.4346,
+     "ttfb": 8,
+     "bytes": 400678,
+     "requests": 14
+    },
+    "opportunities": [
+     {
+      "id": "cache-insight",
+      "title": "Use efficient cache lifetimes",
+      "savingsMs": 50,
+      "savingsBytes": null,
+      "display": "Est savings of 357 KiB"
+     }
+    ],
+    "finalUrl": "https://sylviaproduces.github.io/index.html",
+    "warnings": [],
+    "report": "lighthouse/index-html-desktop.html"
+   }
+  },
+  {
+   "url": "https://sylviaproduces.github.io/case-studies/operations-shepherds-media/",
+   "mobile": {
+    "scores": {
+     "performance": 100,
+     "accessibility": 100,
+     "best-practices": 100,
+     "seo": 100
+    },
+    "metrics": {
+     "fcp": 907.1576,
+     "lcp": 907.1576,
+     "tbt": 0,
+     "cls": 0,
+     "si": 907.1576,
+     "ttfb": 152,
+     "bytes": 33052,
+     "requests": 9
+    },
+    "opportunities": [
+     {
+      "id": "render-blocking-insight",
+      "title": "Render-blocking requests",
+      "savingsMs": 150,
+      "savingsBytes": null,
+      "display": "Est savings of 140 ms"
+     }
+    ],
+    "finalUrl": "https://sylviaproduces.github.io/case-studies/operations-shepherds-media/",
+    "warnings": [],
+    "report": "lighthouse/case-studies-operations-shepherds-media-mobile.html"
+   },
+   "desktop": {
+    "scores": {
+     "performance": 100,
+     "accessibility": 100,
+     "best-practices": 100,
+     "seo": 100
+    },
+    "metrics": {
+     "fcp": 247.0551,
+     "lcp": 267.05510000000004,
+     "tbt": 0,
+     "cls": 0,
+     "si": 247.0551,
+     "ttfb": 9,
+     "bytes": 33056,
+     "requests": 9
+    },
+    "opportunities": [],
+    "finalUrl": "https://sylviaproduces.github.io/case-studies/operations-shepherds-media/",
+    "warnings": [],
+    "report": "lighthouse/case-studies-operations-shepherds-media-desktop.html"
+   }
+  },
+  {
+   "url": "https://sylviaproduces.github.io/case-studies/feature-film-the-score/",
+   "mobile": {
+    "scores": {
+     "performance": 100,
+     "accessibility": 100,
+     "best-practices": 100,
+     "seo": 100
+    },
+    "metrics": {
+     "fcp": 910.1993,
+     "lcp": 1135.1993,
+     "tbt": 0,
+     "cls": 0,
+     "si": 910.1993,
+     "ttfb": 147,
+     "bytes": 199151,
+     "requests": 10
+    },
+    "opportunities": [
+     {
+      "id": "cache-insight",
+      "title": "Use efficient cache lifetimes",
+      "savingsMs": 150,
+      "savingsBytes": null,
+      "display": "Est savings of 174 KiB"
+     },
+     {
+      "id": "render-blocking-insight",
+      "title": "Render-blocking requests",
+      "savingsMs": 150,
+      "savingsBytes": null,
+      "display": "Est savings of 150 ms"
+     }
+    ],
+    "finalUrl": "https://sylviaproduces.github.io/case-studies/feature-film-the-score/",
+    "warnings": [],
+    "report": "lighthouse/case-studies-feature-film-the-score-mobile.html"
+   },
+   "desktop": {
+    "scores": {
+     "performance": 100,
+     "accessibility": 100,
+     "best-practices": 100,
+     "seo": 100
+    },
+    "metrics": {
+     "fcp": 251.0716,
+     "lcp": 571.0716,
+     "tbt": 0,
+     "cls": 0,
+     "si": 251.0716,
+     "ttfb": 9,
+     "bytes": 626413,
+     "requests": 11
+    },
+    "opportunities": [
+     {
+      "id": "cache-insight",
+      "title": "Use efficient cache lifetimes",
+      "savingsMs": 250,
+      "savingsBytes": null,
+      "display": "Est savings of 557 KiB"
+     },
+     {
+      "id": "image-delivery-insight",
+      "title": "Improve image delivery",
+      "savingsMs": 150,
+      "savingsBytes": null,
+      "display": "Est savings of 296 KiB"
+     }
+    ],
+    "finalUrl": "https://sylviaproduces.github.io/case-studies/feature-film-the-score/",
+    "warnings": [],
+    "report": "lighthouse/case-studies-feature-film-the-score-desktop.html"
+   }
+  },
+  {
+   "url": "https://sylviaproduces.github.io/case-studies/media-operations-disney/",
+   "mobile": {
+    "scores": {
+     "performance": 100,
+     "accessibility": 100,
+     "best-practices": 100,
+     "seo": 100
+    },
+    "metrics": {
+     "fcp": 907.611,
+     "lcp": 907.611,
+     "tbt": 0,
+     "cls": 0,
+     "si": 907.611,
+     "ttfb": 100,
+     "bytes": 35212,
+     "requests": 8
+    },
+    "opportunities": [
+     {
+      "id": "render-blocking-insight",
+      "title": "Render-blocking requests",
+      "savingsMs": 100,
+      "savingsBytes": null,
+      "display": "Est savings of 120 ms"
+     }
+    ],
+    "finalUrl": "https://sylviaproduces.github.io/case-studies/media-operations-disney/",
+    "warnings": [],
+    "report": "lighthouse/case-studies-media-operations-disney-mobile.html"
+   },
+   "desktop": {
+    "scores": {
+     "performance": 100,
+     "accessibility": 100,
+     "best-practices": 100,
+     "seo": 100
+    },
+    "metrics": {
+     "fcp": 247.3644,
+     "lcp": 247.3644,
+     "tbt": 0,
+     "cls": 0,
+     "si": 247.3644,
+     "ttfb": 7,
+     "bytes": 35252,
+     "requests": 8
+    },
+    "opportunities": [],
+    "finalUrl": "https://sylviaproduces.github.io/case-studies/media-operations-disney/",
+    "warnings": [],
+    "report": "lighthouse/case-studies-media-operations-disney-desktop.html"
+   }
+  }
+ ],
+ "screenshots": [
+  {
+   "url": "https://sylviaproduces.github.io/",
+   "device": "desktop",
+   "image": "screenshots/home-desktop.jpg",
+   "thumb": "screenshots/home-desktop.thumb.png",
+   "changePercent": 0,
+   "diff": null
+  },
+  {
+   "url": "https://sylviaproduces.github.io/about.html",
+   "device": "desktop",
+   "image": "screenshots/about-html-desktop.jpg",
+   "thumb": "screenshots/about-html-desktop.thumb.png",
+   "changePercent": 0,
+   "diff": null
+  },
+  {
+   "url": "https://sylviaproduces.github.io/index.html",
+   "device": "desktop",
+   "image": "screenshots/index-html-desktop.jpg",
+   "thumb": "screenshots/index-html-desktop.thumb.png",
+   "changePercent": 0,
+   "diff": null
+  },
+  {
+   "url": "https://sylviaproduces.github.io/",
+   "device": "mobile",
+   "image": "screenshots/home-mobile.jpg",
+   "thumb": "screenshots/home-mobile.thumb.png",
+   "changePercent": 0,
+   "diff": null
+  },
+  {
+   "url": "https://sylviaproduces.github.io/about.html",
+   "device": "mobile",
+   "image": "screenshots/about-html-mobile.jpg",
+   "thumb": "screenshots/about-html-mobile.thumb.png",
+   "changePercent": 0,
+   "diff": null
+  },
+  {
+   "url": "https://sylviaproduces.github.io/index.html",
+   "device": "mobile",
+   "image": "screenshots/index-html-mobile.jpg",
+   "thumb": "screenshots/index-html-mobile.thumb.png",
+   "changePercent": 0,
+   "diff": null
+  }
+ ],
+ "summary": {
+  "health": 98,
+  "scores": {
+   "mobile": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+   },
+   "desktop": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+   }
+  },
+  "metrics": {
+   "mobile": {
+    "lcp": 1212,
+    "cls": 0,
+    "tbt": 0,
+    "fcp": 914,
+    "ttfb": 85,
+    "bytes": 863815
+   },
+   "desktop": {
+    "lcp": 325,
+    "cls": 0,
+    "tbt": 0,
+    "fcp": 251,
+    "ttfb": 8,
+    "bytes": 1020525
+   }
+  },
+  "counts": {
+   "brokenLinksInternal": 0,
+   "brokenLinksExternal": 0,
+   "unverifiedLinks": 1,
+   "brokenImages": 0,
+   "oversizedImages": 0,
+   "consoleErrors": 0,
+   "failedRequests": 0,
+   "seo": 8,
+   "a11yRules": 0,
+   "a11ySerious": 0,
+   "a11yNodes": 0,
+   "mobile": 0,
+   "visualChanges": 0,
+   "brokenLinks": 0
+  },
+  "up": true,
+  "sslDays": 56
+ }
+}

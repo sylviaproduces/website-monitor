@@ -1,0 +1,660 @@
+{
+ "version": 1,
+ "site": {
+  "name": "Bloom Visuals",
+  "url": "https://bloomvisuals.tv/",
+  "slug": "bloom-visuals"
+ },
+ "checkedAt": "2027-01-01T22:49:22.241Z",
+ "durationSec": 83,
+ "uptime": {
+  "ok": true,
+  "status": 200,
+  "responseMs": 153,
+  "httpsRedirect": true,
+  "error": null
+ },
+ "ssl": {
+  "applicable": true,
+  "valid": true,
+  "error": null,
+  "validTo": "2027-04-01T15:11:09.000Z",
+  "daysRemaining": 89,
+  "issuer": "Let's Encrypt"
+ },
+ "crawl": {
+  "pagesCrawled": 5,
+  "limitHit": false,
+  "maxPages": 300,
+  "skipped": {
+   "robots": 0,
+   "excluded": 0
+  },
+  "robotsFound": true,
+  "sitemapFound": true,
+  "sitemapUrls": 5,
+  "externalLinks": 16,
+  "avgLoadMs": 318
+ },
+ "pages": [
+  {
+   "url": "https://bloomvisuals.tv/",
+   "depth": 0,
+   "status": 200,
+   "loadMs": 320,
+   "title": "Bloom Visuals | Award-Winning Film Studio & VFX",
+   "error": null
+  },
+  {
+   "url": "https://bloomvisuals.tv/about",
+   "depth": 1,
+   "status": 200,
+   "loadMs": 389,
+   "title": "Award-Winning Filmmakers Behind the VFX | Bloom Visuals",
+   "error": null
+  },
+  {
+   "url": "https://bloomvisuals.tv/projects",
+   "depth": 1,
+   "status": 200,
+   "loadMs": 364,
+   "title": "Films, Music Videos & VFX Work | Bloom Visuals",
+   "error": null
+  },
+  {
+   "url": "https://bloomvisuals.tv/vfx",
+   "depth": 1,
+   "status": 200,
+   "loadMs": 338,
+   "title": "VFX Cost Calculator: Indie Films & Music Videos | Bloom",
+   "error": null
+  },
+  {
+   "url": "https://bloomvisuals.tv/privacy",
+   "depth": 1,
+   "status": 200,
+   "loadMs": 181,
+   "title": "Privacy Policy | Bloom Visuals",
+   "error": null
+  }
+ ],
+ "issues": {
+  "consoleErrors": [],
+  "failedRequests": [],
+  "brokenImages": [],
+  "oversizedImages": [],
+  "seo": [],
+  "mobile": [],
+  "a11y": [],
+  "brokenLinks": [],
+  "unverifiedLinks": [
+   {
+    "url": "https://www.patreon.com/cw/bloomvisually",
+    "status": 403,
+    "error": null,
+    "internal": false,
+    "foundOn": [
+     "https://bloomvisuals.tv/",
+     "https://bloomvisuals.tv/about",
+     "https://bloomvisuals.tv/projects",
+     "https://bloomvisuals.tv/privacy"
+    ]
+   },
+   {
+    "url": "https://www.instagram.com/williamwiersma_/",
+    "status": 429,
+    "error": null,
+    "internal": false,
+    "foundOn": [
+     "https://bloomvisuals.tv/about"
+    ]
+   },
+   {
+    "url": "https://instagram.com/bloomvisually",
+    "status": 429,
+    "error": null,
+    "internal": false,
+    "foundOn": [
+     "https://bloomvisuals.tv/",
+     "https://bloomvisuals.tv/about",
+     "https://bloomvisuals.tv/projects",
+     "https://bloomvisuals.tv/privacy"
+    ]
+   },
+   {
+    "url": "https://instagram.com/sylviaproduces",
+    "status": 429,
+    "error": null,
+    "internal": false,
+    "foundOn": [
+     "https://bloomvisuals.tv/about"
+    ]
+   }
+  ]
+ },
+ "lighthouse": [
+  {
+   "url": "https://bloomvisuals.tv/",
+   "mobile": {
+    "scores": {
+     "performance": 96,
+     "accessibility": 100,
+     "best-practices": 100,
+     "seo": 100
+    },
+    "metrics": {
+     "fcp": 931.9,
+     "lcp": 2436.6499999999996,
+     "tbt": 0,
+     "cls": 0,
+     "si": 3643.8098520000012,
+     "ttfb": 7,
+     "bytes": 262311,
+     "requests": 11
+    },
+    "opportunities": [
+     {
+      "id": "cache-insight",
+      "title": "Use efficient cache lifetimes",
+      "savingsMs": 850,
+      "savingsBytes": null,
+      "display": "Est savings of 226 KiB"
+     },
+     {
+      "id": "unused-javascript",
+      "title": "Reduce unused JavaScript",
+      "savingsMs": 300,
+      "savingsBytes": 74111,
+      "display": "Est savings of 72 KiB"
+     },
+     {
+      "id": "render-blocking-insight",
+      "title": "Render-blocking requests",
+      "savingsMs": 150,
+      "savingsBytes": null,
+      "display": "Est savings of 140 ms"
+     }
+    ],
+    "finalUrl": "https://bloomvisuals.tv/",
+    "warnings": [],
+    "report": "lighthouse/home-mobile.html"
+   },
+   "desktop": {
+    "scores": {
+     "performance": 98,
+     "accessibility": 100,
+     "best-practices": 100,
+     "seo": 100
+    },
+    "metrics": {
+     "fcp": 247.7834,
+     "lcp": 607.7834,
+     "tbt": 0,
+     "cls": 0,
+     "si": 1432.571279583333,
+     "ttfb": 6,
+     "bytes": 422033,
+     "requests": 12
+    },
+    "opportunities": [
+     {
+      "id": "cache-insight",
+      "title": "Use efficient cache lifetimes",
+      "savingsMs": 200,
+      "savingsBytes": null,
+      "display": "Est savings of 369 KiB"
+     },
+     {
+      "id": "unused-javascript",
+      "title": "Reduce unused JavaScript",
+      "savingsMs": 80,
+      "savingsBytes": 74111,
+      "display": "Est savings of 72 KiB"
+     }
+    ],
+    "finalUrl": "https://bloomvisuals.tv/",
+    "warnings": [],
+    "report": "lighthouse/home-desktop.html"
+   }
+  },
+  {
+   "url": "https://bloomvisuals.tv/privacy",
+   "mobile": {
+    "scores": {
+     "performance": 97,
+     "accessibility": 100,
+     "best-practices": 100,
+     "seo": 100
+    },
+    "metrics": {
+     "fcp": 907.4069,
+     "lcp": 2407.4069,
+     "tbt": 0,
+     "cls": 0,
+     "si": 3034.333434000002,
+     "ttfb": 11,
+     "bytes": 239645,
+     "requests": 10
+    },
+    "opportunities": [
+     {
+      "id": "cache-insight",
+      "title": "Use efficient cache lifetimes",
+      "savingsMs": 900,
+      "savingsBytes": null,
+      "display": "Est savings of 205 KiB"
+     },
+     {
+      "id": "unused-javascript",
+      "title": "Reduce unused JavaScript",
+      "savingsMs": 300,
+      "savingsBytes": 75451,
+      "display": "Est savings of 74 KiB"
+     },
+     {
+      "id": "render-blocking-insight",
+      "title": "Render-blocking requests",
+      "savingsMs": 150,
+      "savingsBytes": null,
+      "display": "Est savings of 140 ms"
+     }
+    ],
+    "finalUrl": "https://bloomvisuals.tv/privacy",
+    "warnings": [],
+    "report": "lighthouse/privacy-mobile.html"
+   },
+   "desktop": {
+    "scores": {
+     "performance": 98,
+     "accessibility": 100,
+     "best-practices": 100,
+     "seo": 100
+    },
+    "metrics": {
+     "fcp": 310.981,
+     "lcp": 630.981,
+     "tbt": 0,
+     "cls": 0,
+     "si": 1375.5997491666642,
+     "ttfb": 89,
+     "bytes": 262182,
+     "requests": 11
+    },
+    "opportunities": [
+     {
+      "id": "cache-insight",
+      "title": "Use efficient cache lifetimes",
+      "savingsMs": 100,
+      "savingsBytes": null,
+      "display": "Est savings of 225 KiB"
+     },
+     {
+      "id": "unused-javascript",
+      "title": "Reduce unused JavaScript",
+      "savingsMs": 40,
+      "savingsBytes": 75451,
+      "display": "Est savings of 74 KiB"
+     }
+    ],
+    "finalUrl": "https://bloomvisuals.tv/privacy",
+    "warnings": [],
+    "report": "lighthouse/privacy-desktop.html"
+   }
+  },
+  {
+   "url": "https://bloomvisuals.tv/about",
+   "mobile": {
+    "scores": {
+     "performance": 96,
+     "accessibility": 100,
+     "best-practices": 100,
+     "seo": 100
+    },
+    "metrics": {
+     "fcp": 908.0846,
+     "lcp": 2558.0846,
+     "tbt": 0,
+     "cls": 0,
+     "si": 3465.6956080000036,
+     "ttfb": 80,
+     "bytes": 426219,
+     "requests": 13
+    },
+    "opportunities": [
+     {
+      "id": "cache-insight",
+      "title": "Use efficient cache lifetimes",
+      "savingsMs": 1050,
+      "savingsBytes": null,
+      "display": "Est savings of 372 KiB"
+     },
+     {
+      "id": "unused-javascript",
+      "title": "Reduce unused JavaScript",
+      "savingsMs": 300,
+      "savingsBytes": 74979,
+      "display": "Est savings of 73 KiB"
+     },
+     {
+      "id": "render-blocking-insight",
+      "title": "Render-blocking requests",
+      "savingsMs": 150,
+      "savingsBytes": null,
+      "display": "Est savings of 140 ms"
+     }
+    ],
+    "finalUrl": "https://bloomvisuals.tv/about",
+    "warnings": [],
+    "report": "lighthouse/about-mobile.html"
+   },
+   "desktop": {
+    "scores": {
+     "performance": 99,
+     "accessibility": 100,
+     "best-practices": 100,
+     "seo": 100
+    },
+    "metrics": {
+     "fcp": 247.5371,
+     "lcp": 647.5371,
+     "tbt": 0,
+     "cls": 0,
+     "si": 1365.083981333336,
+     "ttfb": 9,
+     "bytes": 472518,
+     "requests": 14
+    },
+    "opportunities": [
+     {
+      "id": "cache-insight",
+      "title": "Use efficient cache lifetimes",
+      "savingsMs": 250,
+      "savingsBytes": null,
+      "display": "Est savings of 413 KiB"
+     },
+     {
+      "id": "unused-javascript",
+      "title": "Reduce unused JavaScript",
+      "savingsMs": 40,
+      "savingsBytes": 74983,
+      "display": "Est savings of 73 KiB"
+     }
+    ],
+    "finalUrl": "https://bloomvisuals.tv/about",
+    "warnings": [],
+    "report": "lighthouse/about-desktop.html"
+   }
+  },
+  {
+   "url": "https://bloomvisuals.tv/vfx",
+   "mobile": {
+    "scores": {
+     "performance": 95,
+     "accessibility": 100,
+     "best-practices": 100,
+     "seo": 100
+    },
+    "metrics": {
+     "fcp": 1745.7152,
+     "lcp": 2495.7152,
+     "tbt": 0,
+     "cls": 0,
+     "si": 3776.8498759999966,
+     "ttfb": 74,
+     "bytes": 325224,
+     "requests": 21
+    },
+    "opportunities": [
+     {
+      "id": "cache-insight",
+      "title": "Use efficient cache lifetimes",
+      "savingsMs": 900,
+      "savingsBytes": null,
+      "display": "Est savings of 278 KiB"
+     },
+     {
+      "id": "unused-javascript",
+      "title": "Reduce unused JavaScript",
+      "savingsMs": 330,
+      "savingsBytes": 76653,
+      "display": "Est savings of 75 KiB"
+     },
+     {
+      "id": "render-blocking-insight",
+      "title": "Render-blocking requests",
+      "savingsMs": 150,
+      "savingsBytes": null,
+      "display": "Est savings of 140 ms"
+     }
+    ],
+    "finalUrl": "https://bloomvisuals.tv/vfx",
+    "warnings": [],
+    "report": "lighthouse/vfx-mobile.html"
+   },
+   "desktop": {
+    "scores": {
+     "performance": 99,
+     "accessibility": 100,
+     "best-practices": 100,
+     "seo": 100
+    },
+    "metrics": {
+     "fcp": 248.9422,
+     "lcp": 568.9422,
+     "tbt": 0,
+     "cls": 0,
+     "si": 1400.241253666663,
+     "ttfb": 7,
+     "bytes": 347680,
+     "requests": 22
+    },
+    "opportunities": [
+     {
+      "id": "cache-insight",
+      "title": "Use efficient cache lifetimes",
+      "savingsMs": 150,
+      "savingsBytes": null,
+      "display": "Est savings of 299 KiB"
+     },
+     {
+      "id": "unused-javascript",
+      "title": "Reduce unused JavaScript",
+      "savingsMs": 80,
+      "savingsBytes": 76653,
+      "display": "Est savings of 75 KiB"
+     }
+    ],
+    "finalUrl": "https://bloomvisuals.tv/vfx",
+    "warnings": [],
+    "report": "lighthouse/vfx-desktop.html"
+   }
+  },
+  {
+   "url": "https://bloomvisuals.tv/projects",
+   "mobile": {
+    "scores": {
+     "performance": 97,
+     "accessibility": 100,
+     "best-practices": 100,
+     "seo": 100
+    },
+    "metrics": {
+     "fcp": 967.2395,
+     "lcp": 2467.2395,
+     "tbt": 2,
+     "cls": 0,
+     "si": 3364.4212039999957,
+     "ttfb": 80,
+     "bytes": 479621,
+     "requests": 19
+    },
+    "opportunities": [
+     {
+      "id": "cache-insight",
+      "title": "Use efficient cache lifetimes",
+      "savingsMs": 700,
+      "savingsBytes": null,
+      "display": "Est savings of 419 KiB"
+     },
+     {
+      "id": "unused-javascript",
+      "title": "Reduce unused JavaScript",
+      "savingsMs": 300,
+      "savingsBytes": 70314,
+      "display": "Est savings of 69 KiB"
+     },
+     {
+      "id": "render-blocking-insight",
+      "title": "Render-blocking requests",
+      "savingsMs": 150,
+      "savingsBytes": null,
+      "display": "Est savings of 140 ms"
+     }
+    ],
+    "finalUrl": "https://bloomvisuals.tv/projects",
+    "warnings": [],
+    "report": "lighthouse/projects-mobile.html"
+   },
+   "desktop": {
+    "scores": {
+     "performance": 99,
+     "accessibility": 100,
+     "best-practices": 100,
+     "seo": 100
+    },
+    "metrics": {
+     "fcp": 250.1581,
+     "lcp": 530.1581,
+     "tbt": 0,
+     "cls": 0,
+     "si": 1306.9801939166607,
+     "ttfb": 37,
+     "bytes": 411224,
+     "requests": 23
+    },
+    "opportunities": [
+     {
+      "id": "cache-insight",
+      "title": "Use efficient cache lifetimes",
+      "savingsMs": 100,
+      "savingsBytes": null,
+      "display": "Est savings of 358 KiB"
+     },
+     {
+      "id": "unused-javascript",
+      "title": "Reduce unused JavaScript",
+      "savingsMs": 40,
+      "savingsBytes": 70425,
+      "display": "Est savings of 69 KiB"
+     }
+    ],
+    "finalUrl": "https://bloomvisuals.tv/projects",
+    "warnings": [],
+    "report": "lighthouse/projects-desktop.html"
+   }
+  }
+ ],
+ "screenshots": [
+  {
+   "url": "https://bloomvisuals.tv/",
+   "device": "desktop",
+   "image": "screenshots/home-desktop.jpg",
+   "thumb": "screenshots/home-desktop.thumb.png",
+   "changePercent": 53.14,
+   "diff": "screenshots/home-desktop.diff.png"
+  },
+  {
+   "url": "https://bloomvisuals.tv/privacy",
+   "device": "desktop",
+   "image": "screenshots/privacy-desktop.jpg",
+   "thumb": "screenshots/privacy-desktop.thumb.png",
+   "changePercent": null,
+   "diff": null
+  },
+  {
+   "url": "https://bloomvisuals.tv/about",
+   "device": "desktop",
+   "image": "screenshots/about-desktop.jpg",
+   "thumb": "screenshots/about-desktop.thumb.png",
+   "changePercent": 0,
+   "diff": null
+  },
+  {
+   "url": "https://bloomvisuals.tv/",
+   "device": "mobile",
+   "image": "screenshots/home-mobile.jpg",
+   "thumb": "screenshots/home-mobile.thumb.png",
+   "changePercent": 44.53,
+   "diff": "screenshots/home-mobile.diff.png"
+  },
+  {
+   "url": "https://bloomvisuals.tv/privacy",
+   "device": "mobile",
+   "image": "screenshots/privacy-mobile.jpg",
+   "thumb": "screenshots/privacy-mobile.thumb.png",
+   "changePercent": null,
+   "diff": null
+  },
+  {
+   "url": "https://bloomvisuals.tv/about",
+   "device": "mobile",
+   "image": "screenshots/about-mobile.jpg",
+   "thumb": "screenshots/about-mobile.thumb.png",
+   "changePercent": 0,
+   "diff": null
+  }
+ ],
+ "summary": {
+  "health": 100,
+  "scores": {
+   "mobile": {
+    "performance": 96,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+   },
+   "desktop": {
+    "performance": 99,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+   }
+  },
+  "metrics": {
+   "mobile": {
+    "lcp": 2473,
+    "cls": 0,
+    "tbt": 0,
+    "fcp": 1092,
+    "ttfb": 50,
+    "bytes": 346604
+   },
+   "desktop": {
+    "lcp": 597,
+    "cls": 0,
+    "tbt": 0,
+    "fcp": 261,
+    "ttfb": 30,
+    "bytes": 383127
+   }
+  },
+  "counts": {
+   "brokenLinksInternal": 0,
+   "brokenLinksExternal": 0,
+   "unverifiedLinks": 4,
+   "brokenImages": 0,
+   "oversizedImages": 0,
+   "consoleErrors": 0,
+   "failedRequests": 0,
+   "seo": 0,
+   "a11yRules": 0,
+   "a11ySerious": 0,
+   "a11yNodes": 0,
+   "mobile": 0,
+   "visualChanges": 2,
+   "brokenLinks": 0
+  },
+  "up": true,
+  "sslDays": 89
+ }
+}
